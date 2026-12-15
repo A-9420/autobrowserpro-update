@@ -1,1 +1,1 @@
-{"versionCode":479,"versionName":"4.14.68","url":"https://aka.doubaocdn.com/s/ePzUO3EEMz","notes":"修复点APK安装包没反应：改为专用安装流程，先检查并跳转「安装未知应用」授权，补REQUEST_INSTALL_PACKAGES权限，系统安装器失败时兜底OPPO/谷歌安装器，不再静默无反应；窗口仍为单WebView回退版，上限99。"}
+{"versionCode":480,"versionName":"4.14.69","url":"https://aka.doubaocdn.com/s/jor2fJmN9S","notes":"全类型文件打开审计：网页/文本内置打开；图片视频音频PDF/Office/压缩包按真实MIME交给系统应用；无对应应用自动转分享并提示；补40+扩展名映射；修复「打开本地文件」把任何文件都当网页加载的bug；空文件明确提示。"}
