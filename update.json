@@ -1,1 +1,1 @@
-{"versionCode":474,"versionName":"4.14.63","url":"https://aka.doubaocdn.com/s/yGgcTb1Vgs","notes":"补齐浏览器基础功能：查找本页/分享本页/复制链接/打开本地文件/清理Cookie缓存，刷新按钮加载中变停止；修复外部 http 链接被当脚本读导致的 No content provider 报错。"}
+{"versionCode":475,"versionName":"4.14.64","url":"https://aka.doubaocdn.com/s/50xHYEOose","notes":"代理列表检测降到32线程+150ms节流实时刷新，不可用节点当场移出并修掉旧可用文件把死节点合并回来的bug；编号圈绿/红/黄表示可用/不可用/未检测，节点副标题直接写毫秒和国家；代理面板头部与按钮压缩成一行一条；下载完成改用自家通知，点一下直接打开下载目录并定位到文件。"}
