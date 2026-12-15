@@ -1,1 +1,1 @@
-{"versionCode":476,"versionName":"4.14.65","url":"https://aka.doubaocdn.com/s/OlDQLOkd5G","notes":"下载目录「打开」加 ClipData 授权并检测是否有对应应用，没有就转分享；节点列表改成单行「IP:端口 + 毫秒 + 国家」，按延迟升序排列，越快越靠前，未检测排最后。"}
+{"versionCode":477,"versionName":"4.14.66","url":"https://aka.doubaocdn.com/s/usLmMaPoUV","notes":"底部手动节点区默认收起；所有检测提升到256线程并发；多窗口改为每窗口独立WebView（状态/历史/滚动各自独立，非活动窗口暂停，最多保活3个，关闭真正destroy）；顶部地址栏与窗口列表只显示网页标题，点地址栏才显示网址。"}
