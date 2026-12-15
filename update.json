@@ -1,1 +1,1 @@
-{"versionCode":478,"versionName":"4.14.67","url":"https://aka.doubaocdn.com/s/flVaqfd4eu","notes":"窗口机制回退到旧版：所有窗口共用一个WebView，切窗口只换网址，不再为每窗口新建WebView，开窗不再发烫；窗口上限从8放开到99；保留底部手动节点区收起、检测256线程、地址栏与窗口列表只显示标题。"}
+{"versionCode":479,"versionName":"4.14.68","url":"https://aka.doubaocdn.com/s/ePzUO3EEMz","notes":"修复点APK安装包没反应：改为专用安装流程，先检查并跳转「安装未知应用」授权，补REQUEST_INSTALL_PACKAGES权限，系统安装器失败时兜底OPPO/谷歌安装器，不再静默无反应；窗口仍为单WebView回退版，上限99。"}
