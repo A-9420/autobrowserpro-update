@@ -1,1 +1,1 @@
-{"versionCode":475,"versionName":"4.14.64","url":"https://aka.doubaocdn.com/s/50xHYEOose","notes":"代理列表检测降到32线程+150ms节流实时刷新，不可用节点当场移出并修掉旧可用文件把死节点合并回来的bug；编号圈绿/红/黄表示可用/不可用/未检测，节点副标题直接写毫秒和国家；代理面板头部与按钮压缩成一行一条；下载完成改用自家通知，点一下直接打开下载目录并定位到文件。"}
+{"versionCode":476,"versionName":"4.14.65","url":"https://aka.doubaocdn.com/s/OlDQLOkd5G","notes":"下载目录「打开」加 ClipData 授权并检测是否有对应应用，没有就转分享；节点列表改成单行「IP:端口 + 毫秒 + 国家」，按延迟升序排列，越快越靠前，未检测排最后。"}
