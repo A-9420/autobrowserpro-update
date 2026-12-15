@@ -1,1 +1,1 @@
-{"versionCode":483,"versionName":"4.14.72","url":"https://aka.doubaocdn.com/s/2pu18xsAvS","notes":"解压后一键用浏览器打开：zip查看器新增「解压并打开网页」，自动找index.html交给主浏览器加载；点html条目解压后弹窗询问是否浏览器打开；主浏览器新增本地网页专用入口，不再把file://当脚本读。"}
+{"versionCode":484,"versionName":"4.14.73","url":"https://aka.doubaocdn.com/s/ApGyO9XLcB","notes":"修复下载通知点了没反应：不再用系统下载管理器的通知，改为应用自己发的进行中/完成通知，点通知回应用并定位文件；外链触发下载后自动打开下载页，完成时自动刷新定位；补通知权限引导。"}
