@@ -1,1 +1,1 @@
-{"versionCode":481,"versionName":"4.14.70","url":"https://aka.doubaocdn.com/s/Wrwa2RhsJe","notes":"内置文件中心：zip浏览/解压与压缩成zip、PDF逐页渲染、mp3等内置音乐播放、mp4等内置视频播放、EPUB按章节阅读、docx/xlsx/pptx离线文字表格预览、图片缩放查看。全部离线不依赖第三方App。"}
+{"versionCode":482,"versionName":"4.14.71","url":"https://aka.doubaocdn.com/s/sA9LOuHFrE","notes":"检查更新提示全面中文化：超时/域名失败/证书/404等翻成人话，手动失败改成弹窗可重试或改地址；GitHub raw超时自动改试jsDelivr与gitmirror国内镜像；超时收紧到7/9秒。"}
