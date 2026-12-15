@@ -1,1 +1,1 @@
-{"versionCode":472,"versionName":"4.14.61","url":"https://aka.doubaocdn.com/s/eb0jqCVv0r","notes":"代理列表检测后剔除不可用节点；失败提示改中文人话；标识列表改深蓝卡片并新增100个标识。"}
+{"versionCode":473,"versionName":"4.14.62","url":"https://aka.doubaocdn.com/s/m2wr9hYeyQ","notes":"内置更新地址改为固定地址（GitHub raw，内容原地更新），从此旧安装包也能查到最新版；代理不可用节点自动剔除、失败提示中文人话、标识卡片化+100个新标识一并保留。"}
