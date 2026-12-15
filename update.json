@@ -1,1 +1,1 @@
-{"versionCode":482,"versionName":"4.14.71","url":"https://aka.doubaocdn.com/s/sA9LOuHFrE","notes":"检查更新提示全面中文化：超时/域名失败/证书/404等翻成人话，手动失败改成弹窗可重试或改地址；GitHub raw超时自动改试jsDelivr与gitmirror国内镜像；超时收紧到7/9秒。"}
+{"versionCode":483,"versionName":"4.14.72","url":"https://aka.doubaocdn.com/s/2pu18xsAvS","notes":"解压后一键用浏览器打开：zip查看器新增「解压并打开网页」，自动找index.html交给主浏览器加载；点html条目解压后弹窗询问是否浏览器打开；主浏览器新增本地网页专用入口，不再把file://当脚本读。"}
