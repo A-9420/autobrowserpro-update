@@ -1,1 +1,1 @@
-{"versionCode":480,"versionName":"4.14.69","url":"https://aka.doubaocdn.com/s/jor2fJmN9S","notes":"全类型文件打开审计：网页/文本内置打开；图片视频音频PDF/Office/压缩包按真实MIME交给系统应用；无对应应用自动转分享并提示；补40+扩展名映射；修复「打开本地文件」把任何文件都当网页加载的bug；空文件明确提示。"}
+{"versionCode":481,"versionName":"4.14.70","url":"https://aka.doubaocdn.com/s/Wrwa2RhsJe","notes":"内置文件中心：zip浏览/解压与压缩成zip、PDF逐页渲染、mp3等内置音乐播放、mp4等内置视频播放、EPUB按章节阅读、docx/xlsx/pptx离线文字表格预览、图片缩放查看。全部离线不依赖第三方App。"}
