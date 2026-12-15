@@ -1,1 +1,1 @@
-{"versionCode":484,"versionName":"4.14.73","url":"https://aka.doubaocdn.com/s/ApGyO9XLcB","notes":"修复下载通知点了没反应：不再用系统下载管理器的通知，改为应用自己发的进行中/完成通知，点通知回应用并定位文件；外链触发下载后自动打开下载页，完成时自动刷新定位；补通知权限引导。"}
+{"versionCode":485,"versionName":"4.14.74","url":"https://aka.doubaocdn.com/s/PeslQbgZrP","notes":"修复检查更新被缓存欺骗：请求加时间戳穿透GitHub raw缓存并禁用缓存；同时比官方/jsDelivr/gitmirror取版本号最大者，旧地址不再一直报最新；超时收紧5/7秒。"}
