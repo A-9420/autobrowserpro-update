@@ -1,1 +1,1 @@
-{"versionCode":477,"versionName":"4.14.66","url":"https://aka.doubaocdn.com/s/usLmMaPoUV","notes":"底部手动节点区默认收起；所有检测提升到256线程并发；多窗口改为每窗口独立WebView（状态/历史/滚动各自独立，非活动窗口暂停，最多保活3个，关闭真正destroy）；顶部地址栏与窗口列表只显示网页标题，点地址栏才显示网址。"}
+{"versionCode":478,"versionName":"4.14.67","url":"https://aka.doubaocdn.com/s/flVaqfd4eu","notes":"窗口机制回退到旧版：所有窗口共用一个WebView，切窗口只换网址，不再为每窗口新建WebView，开窗不再发烫；窗口上限从8放开到99；保留底部手动节点区收起、检测256线程、地址栏与窗口列表只显示标题。"}
