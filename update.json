@@ -1,1 +1,1 @@
-{"versionCode":488,"versionName":"4.14.77","url":"https://aka.doubaocdn.com/s/Z8nY4oj9uK","notes":"全应用视觉统一：设置顶栏与分组卡片玻璃化；书签/代理/下载/开发者面板/文件中心统一深蓝紫渐变底；弹窗改深色半透明玻璃20dp圆角；脚本面板加白描边；启动窗口改渐变不再闪白。"}
+{"versionCode":489,"versionName":"4.14.78","url":"https://aka.doubaocdn.com/s/VKykOjlk0L","notes":"窗口彻底取消99上限；多窗口批量任务按顺序逐个执行，每个窗口独立记账、失败不中断、结束列成功失败清单；窗口角标支持三位数；停止可中止整批。"}
