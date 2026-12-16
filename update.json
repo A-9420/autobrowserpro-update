@@ -1,1 +1,1 @@
-{"versionCode": 492, "versionName": "4.14.81", "url": "https://aka.doubaocdn.com/s/GX2yfV9h7u", "notes": "真多窗口：每窗独立WebView，后台只隐藏不销毁、不重载，JS继续运行；关窗只销毁对应页；后台回调全隔离；多开不设上限；修复下载失败 Invalid value for visibility: 2。"}
+{"versionCode":493,"versionName":"4.14.82","url":"https://aka.doubaocdn.com/s/iZQWYKMPbU","notes":"本窗标识（UA）：长按窗口单独设置，不影响其它窗口，留空跟随全局；保存后当前窗自动重载生效。真多窗口继续：每窗独立WebView，后台只隐藏不销毁、不重载，关窗只销毁对应页，窗口不设上限；修复下载 visibility 报错。"}
