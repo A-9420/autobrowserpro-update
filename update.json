@@ -1,1 +1,1 @@
-{"versionCode":487,"versionName":"4.14.76","url":"https://aka.doubaocdn.com/s/D7QZYHQbVs","notes":"修复下载报 Invalid value for visibility: 2：清单补 DOWNLOAD_WITHOUT_NOTIFICATION 权限；静默下载被系统拒绝时自动改用普通通知重新入队，下载不再整单失败；失败提示改中文并写日志。"}
+{"versionCode":488,"versionName":"4.14.77","url":"https://aka.doubaocdn.com/s/Z8nY4oj9uK","notes":"全应用视觉统一：设置顶栏与分组卡片玻璃化；书签/代理/下载/开发者面板/文件中心统一深蓝紫渐变底；弹窗改深色半透明玻璃20dp圆角；脚本面板加白描边；启动窗口改渐变不再闪白。"}
