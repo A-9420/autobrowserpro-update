@@ -1,1 +1,1 @@
-{"versionCode":489,"versionName":"4.14.78","url":"https://aka.doubaocdn.com/s/VKykOjlk0L","notes":"窗口彻底取消99上限；多窗口批量任务按顺序逐个执行，每个窗口独立记账、失败不中断、结束列成功失败清单；窗口角标支持三位数；停止可中止整批。"}
+{"versionCode":490,"versionName":"4.14.79","url":"https://aka.doubaocdn.com/s/eBMfK5Y9m0","notes":"批量任务控制条：实时进度、暂停/继续、跳过当前、整体停止；检查更新增加GitHub API兜底；下载失败一键重试。"}
