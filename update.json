@@ -1,1 +1,1 @@
-{"versionCode":496,"versionName":"4.14.85","url":"https://aka.doubaocdn.com/s/buhmKLD0at","notes":"每窗完整身份包：UA+屏幕/像素比/语言/CPU/内存/GPU 整套隔离，页面加载三次注入；标识中心新增身份包总览与重刷；修复智能标识覆盖多窗独立 UA 的串号问题；族群扩到 31 种（Edge/Opera/Brave/Vivaldi/OPPO/vivo/荣耀/一加/真我/魅族/努比亚/红魔/索尼/华硕/摩托/中兴/联想/搜狗/360/2345）。"}
+{"versionCode":497,"versionName":"4.14.86","url":"https://aka.doubaocdn.com/s/I6krQIaeVy","notes":"多窗口真正并发：每窗一套 RunCtx（游标/暂停/等待/令牌/循环/失败/绑定脚本），页面回调与 Bridge 按窗口路由；批量改并发泵，默认同时 2 个、空位补位、窗口数不设上限；并发数可自定义无 99 上限；新建窗口六字段（名称/网址/UA/代理/绑定脚本/立即执行）全部落地，子窗口后台独立跑；关闭窗口自动重排上下文；验证码/逻辑/插件异步回调绑定窗口。"}
