@@ -1,1 +1,1 @@
-{"versionCode":486,"versionName":"4.14.75","url":"https://aka.doubaocdn.com/s/VstCyUJIji","notes":"主界面改为深色玻璃拟态：深蓝紫渐变底、悬浮磨砂顶栏与底栏、玻璃地址栏；底栏五个入口加中文标签（后退/前进/窗口/菜单/脚本），窗口数改蓝色圆形徽章；页面上下留出悬浮栏空间，运行日志改悬浮卡片。只改界面，功能逻辑不动。"}
+{"versionCode":487,"versionName":"4.14.76","url":"https://aka.doubaocdn.com/s/D7QZYHQbVs","notes":"修复下载报 Invalid value for visibility: 2：清单补 DOWNLOAD_WITHOUT_NOTIFICATION 权限；静默下载被系统拒绝时自动改用普通通知重新入队，下载不再整单失败；失败提示改中文并写日志。"}
