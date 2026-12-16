@@ -1,1 +1,6 @@
-{"versionCode": 500, "versionName": "4.14.89", "url": "https://aka.doubaocdn.com/s/RxfZ7lV6WO", "notes": "全工程审计收口：删设置重复项（检查更新/重启应用），设置 40→39；修复 onTrimMemory 反向加载 13MB OCR 模型的 bug，改 OcrDddd.peek 只释放不加载；WinCookieJar 与 winJars 全链路加锁；一键多开改为 activateTab 当前窗，删除每 3 秒无限调试日志；新增「后台窗口冻结」默认开，空闲窗口 onPause，跑脚本窗口不冻结，窗口数仍不设上限。去重：删 proxy_sources.txt.bak2636、重复 scriptlist_show.png、src.bak330/340/350、pkg 678MB、61 个旧源码 zip、旧备份与临时补丁。原版 3.4.1 实际 27 项设置、24 类脚本已逐项比对。APK 24,251,632 字节 SHA256 e48b24ef22835c2159127bd8f30ff69f608eafe8ba7a65815b7837b5759907d0。"}
+{
+  "versionCode": 501,
+  "versionName": "4.14.90",
+  "url": "https://aka.doubaocdn.com/s/h8xl3Vsrfg",
+  "notes": "原版脚本兼容收口版：全局变量 {{名字}}/${名字} 全参数替换，并新增“设置全局变量”步骤；旧类型 type_logic_localtime_old/type_reset_limitcount_old/type_run_javascript/type_base 归一；safe_pack 真正写 #ABPACK2+SHA256 校验头，坏包拒绝；show_sub 逻辑行显示真假分支；form_submit 优先 requestSubmit；崩溃日志复核保留。加密脚本与网页源码替换无样本不猜测，明确未做。APK 24,255,728 字节，SHA256 30834f68e55086c525e77ffd8fef8d89b38d04861841f24d248ad50abd5b6f9f。"
+}
