@@ -1,1 +1,1 @@
-{"versionCode":485,"versionName":"4.14.74","url":"https://aka.doubaocdn.com/s/PeslQbgZrP","notes":"修复检查更新被缓存欺骗：请求加时间戳穿透GitHub raw缓存并禁用缓存；同时比官方/jsDelivr/gitmirror取版本号最大者，旧地址不再一直报最新；超时收紧5/7秒。"}
+{"versionCode":486,"versionName":"4.14.75","url":"https://aka.doubaocdn.com/s/VstCyUJIji","notes":"主界面改为深色玻璃拟态：深蓝紫渐变底、悬浮磨砂顶栏与底栏、玻璃地址栏；底栏五个入口加中文标签（后退/前进/窗口/菜单/脚本），窗口数改蓝色圆形徽章；页面上下留出悬浮栏空间，运行日志改悬浮卡片。只改界面，功能逻辑不动。"}
