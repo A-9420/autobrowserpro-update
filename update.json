@@ -1,6 +1,6 @@
 {
-  "versionCode": 501,
-  "versionName": "4.14.90",
-  "url": "https://aka.doubaocdn.com/s/h8xl3Vsrfg",
-  "notes": "原版脚本兼容收口版：全局变量 {{名字}}/${名字} 全参数替换，并新增“设置全局变量”步骤；旧类型 type_logic_localtime_old/type_reset_limitcount_old/type_run_javascript/type_base 归一；safe_pack 真正写 #ABPACK2+SHA256 校验头，坏包拒绝；show_sub 逻辑行显示真假分支；form_submit 优先 requestSubmit；崩溃日志复核保留。加密脚本与网页源码替换无样本不猜测，明确未做。APK 24,255,728 字节，SHA256 30834f68e55086c525e77ffd8fef8d89b38d04861841f24d248ad50abd5b6f9f。"
+  "versionCode": 502,
+  "versionName": "4.14.91",
+  "url": "https://aka.doubaocdn.com/s/kJs32LMNRj",
+  "notes": "中文脚本字段修复版：normalizeStep 认最外层“脚本类型”，并把点击文字、多个筛选、是否精确、单独延迟、出现文字、前置/后置、按钮文字、网址、原文字/新文字、代码、内容、说明、脚本名称、插件名、最短/最长、延时、窗口名称、重复/限制次数全部归一；有值才写、重复归一幂等。JVM+真实 org.json 离线测试 24 类映射、4 个旧类型、13 组中文字段、安全包三路径、全局变量全部 ALL PASS。APK 24,255,728 字节，SHA256 862e61d603d13eb45aeec74623845f99db294f0202a9e9a9075ec46bf2fde074。"
 }
