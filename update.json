@@ -1,1 +1,1 @@
-{"versionCode":527,"versionName":"4.21.6","url":"https://aka.doubaocdn.com/s/m1skfAWOWf","size":24332290,"sizeText":"23.2 MB","sha256":"5073d620bec6948da41b937c246e2158d2e29ef42ae5f0d70fe11fd89090269f","notes":"更新检查先走 GitHub API 和 raw 回源，不再被旧镜像盖住；弹窗改成「当前 → 最新」，显示安装包 23.2 MB；下载完成点通知直接进安装器，安装包校验不一致会自动删除。"}
+{"versionCode":528,"versionName":"4.21.7","url":"https://aka.doubaocdn.com/s/Znwhz7efp3","size":24332290,"sizeText":"23.2 MB","sha256":"9aa6b569b1567da2256861dbdde81147cc3d8ea2768f3f6b7aa3dd37117219cd","notes":"首页去掉重复顶栏，只保留 AB 标题；打开网页顶栏立即恢复，返回首页再隐藏。底部导航和搜索不受影响。"}
