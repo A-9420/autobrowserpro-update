@@ -1,1 +1,1 @@
-{"versionCode":526,"versionName":"4.21.5","url":"https://aka.doubaocdn.com/s/OnqdWsclQi","notes":"更新弹窗不再显示字节数和 SHA256，安装包大小直接用 23.2 MB 这类容量单位，一眼能看懂。应用商店页与 APK 直链分开处理：APK 直链可点「直接下载」，当前页和音乐都不动。"}
+{"versionCode":527,"versionName":"4.21.6","url":"https://aka.doubaocdn.com/s/m1skfAWOWf","size":24332290,"sizeText":"23.2 MB","sha256":"5073d620bec6948da41b937c246e2158d2e29ef42ae5f0d70fe11fd89090269f","notes":"更新检查先走 GitHub API 和 raw 回源，不再被旧镜像盖住；弹窗改成「当前 → 最新」，显示安装包 23.2 MB；下载完成点通知直接进安装器，安装包校验不一致会自动删除。"}
