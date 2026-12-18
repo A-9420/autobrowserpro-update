@@ -1,1 +1,1 @@
-{"versionCode":524,"versionName":"4.21.3","url":"https://aka.doubaocdn.com/s/pbinLuGcoE","notes":"新增独立开关：设置 → 网页 →「拦下应用下载页」。开启时应用商店、APK 下载页仍留在当前页，命中才弹一次拦截面板；关闭后按普通网页直接打开，不再弹窗。该开关与「拦截 APP 跳转」互不影响，可分别控制。同一条链接 2.5 秒内只处理一次。正式包 24,328,194 字节，SHA256 06accedd9e6813d370222d5eed21fb18cae89e344f8e19ab01c74fc5acd84a53。安装前先卸载旧版清数据再全新安装。"}
+{"versionCode":526,"versionName":"4.21.5","url":"https://aka.doubaocdn.com/s/OnqdWsclQi","notes":"更新弹窗不再显示字节数和 SHA256，安装包大小直接用 23.2 MB 这类容量单位，一眼能看懂。应用商店页与 APK 直链分开处理：APK 直链可点「直接下载」，当前页和音乐都不动。"}
