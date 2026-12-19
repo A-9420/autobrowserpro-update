@@ -1,10 +1,10 @@
 {
-  "versionCode": 530,
-  "versionName": "4.21.9",
-  "url": "https://aka.doubaocdn.com/s/2WFfqrAweP",
-  "apkUrl": "https://aka.doubaocdn.com/s/2WFfqrAweP",
+  "versionCode": 531,
+  "versionName": "4.21.10",
+  "url": "https://aka.doubaocdn.com/s/VLex8R7UcX",
+  "apkUrl": "https://aka.doubaocdn.com/s/VLex8R7UcX",
   "size": 24340563,
   "sizeText": "23.2 MB",
-  "sha256": "1fe8c929cc53e5434bcdc7f748c7ab148f8936c3ece6317dfd3690ef4f0bb649",
-  "notes": "首页桥返回结果并加 abopen: 兜底；GM_openInTab 应用内新开窗，GM_download 走应用下载；openSys 只允许内部提示页；陌生协议先确认；更新/下载域名强制 HTTPS；更新包失败自动重试一次；半截页同时看文字与图片/表单；后台窗口也拦自动跳转；文件提供者按读写模式打开。"
+  "sha256": "ebd3d7e6aad7b81645426606ace34ab007bc75dda38a223316a5428b5329a2ad",
+  "notes": "内部页面加一次性口令，openSys 只认带口令的错误页/拦截页；Android.log 加桥令牌；GM 新开页/下载返回成功失败；更新下载最多退避重试两次，默认源改 refs/heads/main；半截页按 readyState 复测；新增 HTTPS 优先开关；首页入口数量动态统计；压缩包路径改 canonical 校验。"
 }
