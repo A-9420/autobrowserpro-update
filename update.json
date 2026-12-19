@@ -1,10 +1,10 @@
 {
-  "versionCode": 535,
-  "versionName": "4.21.14",
-  "url": "https://aka.doubaocdn.com/s/4wE9kKVCxc",
-  "apkUrl": "https://aka.doubaocdn.com/s/4wE9kKVCxc",
-  "size": 24348755,
+  "versionCode": 536,
+  "versionName": "4.21.15",
+  "url": "https://aka.doubaocdn.com/s/xF3Jd60VKm",
+  "apkUrl": "https://aka.doubaocdn.com/s/xF3Jd60VKm",
+  "size": 24393540,
   "sizeText": "23.2 MB",
-  "sha256": "7d52a76df8b6b67a1b033cced4993fb3f8e8fd03268a94408e5ccd945ed7f410",
-  "notes": "更新元数据先校验；下载前空间预检；200 大小校验；下载后统一验包；坏分片自愈重建；403/404/410 停止重试；前台服务启动失败即提示；首页体检 15 秒超时收尾；SSL 回退 45 秒有效；安装文件名白名单；通知只响一次并私有可见；权威源旧缓存不提前结束，继续查 jsDelivr。"
+  "sha256": "20d15b71821f5ad10bf0a205bcb0ea8c74401a0243d6a3dc0da2e3f4eb951e94",
+  "notes": "可复现构建与 v2+v3 签名；release.sh 自动回写清单；更新源 last-good 缓存；Accept-Encoding identity；拒绝 text/html；v3 证书轮换预检；首页超时结果只缓存 5 分钟；自查 3.22。"
 }
