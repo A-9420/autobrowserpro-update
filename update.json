@@ -1,10 +1,10 @@
 {
   "versionCode": 538,
   "versionName": "4.21.17",
-  "url": "https://aka.doubaocdn.com/s/7uhbz1vE6W",
-  "apkUrl": "https://aka.doubaocdn.com/s/7uhbz1vE6W",
+  "url": "https://aka.doubaocdn.com/s/LDqNdB8umw",
+  "apkUrl": "https://aka.doubaocdn.com/s/LDqNdB8umw",
   "size": 24393540,
   "sizeText": "23.2 MB",
-  "sha256": "f170eeb17592e661b35f4924ad19688b190675181c8445eff1cdbf36acf8d16e",
+  "sha256": "3431ae58a6eab060cbd4da01aec77c6d1e79050bceb23f1cd6275fad4e2e9c32",
   "notes": "统一更新状态机；下载失败或前台服务受限时 JobScheduler 指数退避补跑；SSL 例外按主机限时 10 分钟；发布校验支持 CDN 回读；构建保持可复现。"
 }
