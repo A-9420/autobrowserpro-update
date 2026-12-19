@@ -1,10 +1,10 @@
 {
-  "versionCode": 531,
-  "versionName": "4.21.10",
-  "url": "https://aka.doubaocdn.com/s/I4lnnql49W",
-  "apkUrl": "https://aka.doubaocdn.com/s/I4lnnql49W",
-  "size": 24340563,
+  "versionCode": 532,
+  "versionName": "4.21.11",
+  "url": "https://aka.doubaocdn.com/s/rixLwoDJx4",
+  "apkUrl": "https://aka.doubaocdn.com/s/rixLwoDJx4",
+  "size": 24344659,
   "sizeText": "23.2 MB",
-  "sha256": "55c07f54b5ea3042e40fae1cef1813a257915a98fd8b6aa34a7b70fbaeca40db",
-  "notes": "内部页面加一次性口令，openSys 只认带口令的错误页/拦截页；Android.log 加桥令牌；GM 新开页/下载返回成功失败；更新下载最多退避重试两次，默认源改 refs/heads/main；半截页按 readyState 复测；新增 HTTPS 优先开关；首页入口数量动态统计并做异步体检；压缩包路径改 canonical 校验。"
+  "sha256": "6515a448f743e619700e8e27b787e5ce572236bb0cc7af275050c34ccef67e99",
+  "notes": "更新包改为应用内 Range 续传，写 .part 并显示下载进度；安装包改放私有更新目录，安装前校验包名与签名；默认更新源 GitHub API 修正 refs 路径；内部页 query 字段白名单；翻译/剪贴板桥补令牌；首页体检加 24 小时缓存并顺带探测 HTTPS；ZIP 重名不覆盖。"
 }
