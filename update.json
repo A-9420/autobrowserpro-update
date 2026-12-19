@@ -1,10 +1,10 @@
 {
-  "versionCode": 529,
-  "versionName": "4.21.8",
-  "url": "https://aka.doubaocdn.com/s/wGpf4t9nC0",
-  "apkUrl": "https://aka.doubaocdn.com/s/wGpf4t9nC0",
-  "size": 24336386,
+  "versionCode": 530,
+  "versionName": "4.21.9",
+  "url": "https://aka.doubaocdn.com/s/2WFfqrAweP",
+  "apkUrl": "https://aka.doubaocdn.com/s/2WFfqrAweP",
+  "size": 24340563,
   "sizeText": "23.2 MB",
-  "sha256": "cbf1755eaadd838081fad422a03ad845b0bd15b90112973bc14ef31e900182da",
-  "notes": "首页搜索框真正能跳转；逐浪网地址修正、重复入口合并、通道数校正为 68；JS 桥加令牌；intent:/absys: 只保留白名单；证书弹窗不再卡死；半截页面不再保留英文原生错误页；禁止页面跳转真生效；渲染崩溃计数复位；下载目录/文件名净化；更新包加大小校验与安装兜底；删除无效的页面图像缓存开关；关闭 allowBackup。"
+  "sha256": "1fe8c929cc53e5434bcdc7f748c7ab148f8936c3ece6317dfd3690ef4f0bb649",
+  "notes": "首页桥返回结果并加 abopen: 兜底；GM_openInTab 应用内新开窗，GM_download 走应用下载；openSys 只允许内部提示页；陌生协议先确认；更新/下载域名强制 HTTPS；更新包失败自动重试一次；半截页同时看文字与图片/表单；后台窗口也拦自动跳转；文件提供者按读写模式打开。"
 }
