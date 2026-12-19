@@ -1,10 +1,10 @@
 {
-  "versionCode": 540,
-  "versionName": "4.21.19",
-  "url": "https://aka.doubaocdn.com/s/d69tu7ggwZ",
-  "apkUrl": "https://aka.doubaocdn.com/s/d69tu7ggwZ",
+  "versionCode": 541,
+  "versionName": "4.21.20",
+  "url": "https://aka.doubaocdn.com/s/ab1hcfBVW7",
+  "apkUrl": "https://aka.doubaocdn.com/s/ab1hcfBVW7",
   "size": 24397636,
   "sizeText": "23.3 MB",
-  "sha256": "d2b67665dcf114d67c8e97b90fe36f662da41e4f140365f74bf267f9e9ba33a6",
-  "notes": "默认更新源改为国内可直连 jsDelivr，GitHub API/raw/fastly/gcore/cdn/gitmirror 多源兜底；新增安装结果回执、坏包不覆盖、启动对齐与 .check.apk 清理。"
+  "sha256": "e3a4c6a37d6fdee4a0f195d77ddd087bfb8f8685825ed39c965f4a2a98e6e778",
+  "notes": "默认更新源改为免缓存 ghproxy 代理，代理地址可解析并参与多源兜底；更新提示改为“应用内更新保留设置/脚本/登录状态”；安装权限每次进入重新引导并提示 MIUI 单次安装授权；自查新增源与提示语锚点。"
 }
