@@ -1,10 +1,10 @@
 {
-  "versionCode": 539,
-  "versionName": "4.21.18",
-  "url": "https://aka.doubaocdn.com/s/13sUJkZzaN",
-  "apkUrl": "https://aka.doubaocdn.com/s/13sUJkZzaN",
+  "versionCode": 540,
+  "versionName": "4.21.19",
+  "url": "https://aka.doubaocdn.com/s/d69tu7ggwZ",
+  "apkUrl": "https://aka.doubaocdn.com/s/d69tu7ggwZ",
   "size": 24397636,
   "sizeText": "23.3 MB",
-  "sha256": "3baf2fe789166f5390d84532175d3f5a03788a0ca269fc305cbd7a58c76ad32e",
-  "notes": "安装结果回调；安装包先校验后替换；失败原因回传；更新状态机收尾。"
+  "sha256": "d2b67665dcf114d67c8e97b90fe36f662da41e4f140365f74bf267f9e9ba33a6",
+  "notes": "默认更新源改为国内可直连 jsDelivr，GitHub API/raw/fastly/gcore/cdn/gitmirror 多源兜底；新增安装结果回执、坏包不覆盖、启动对齐与 .check.apk 清理。"
 }
