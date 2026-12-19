@@ -1,10 +1,10 @@
 {
-  "versionCode": 536,
-  "versionName": "4.21.15",
-  "url": "https://aka.doubaocdn.com/s/xF3Jd60VKm",
-  "apkUrl": "https://aka.doubaocdn.com/s/xF3Jd60VKm",
+  "versionCode": 537,
+  "versionName": "4.21.16",
+  "url": "https://aka.doubaocdn.com/s/NtgMcBQluq",
+  "apkUrl": "https://aka.doubaocdn.com/s/NtgMcBQluq",
   "size": 24393540,
   "sizeText": "23.2 MB",
-  "sha256": "20d15b71821f5ad10bf0a205bcb0ea8c74401a0243d6a3dc0da2e3f4eb951e94",
-  "notes": "可复现构建与 v2+v3 签名；release.sh 自动回写清单；更新源 last-good 缓存；Accept-Encoding identity；拒绝 text/html；v3 证书轮换预检；首页超时结果只缓存 5 分钟；自查 3.22。"
+  "sha256": "e629d5f033253df6469bdf00b118ebb6696b469de47cf1aa55528accad73fb7c",
+  "notes": "更新检查失败会标注缓存时间；安装未知应用权限改为应用内说明并自动续装；发布闭环校验版本/大小/SHA256/签名/对齐/源码包；构建保持可复现。"
 }
