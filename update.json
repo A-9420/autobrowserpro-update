@@ -1,10 +1,10 @@
 {
-  "versionCode": 532,
-  "versionName": "4.21.11",
-  "url": "https://aka.doubaocdn.com/s/rixLwoDJx4",
-  "apkUrl": "https://aka.doubaocdn.com/s/rixLwoDJx4",
-  "size": 24344659,
+  "versionCode": 533,
+  "versionName": "4.21.12",
+  "url": "https://aka.doubaocdn.com/s/W9ZPA9uWwm",
+  "apkUrl": "https://aka.doubaocdn.com/s/W9ZPA9uWwm",
+  "size": 24348755,
   "sizeText": "23.2 MB",
-  "sha256": "6515a448f743e619700e8e27b787e5ce572236bb0cc7af275050c34ccef67e99",
-  "notes": "更新包改为应用内 Range 续传，写 .part 并显示下载进度；安装包改放私有更新目录，安装前校验包名与签名；默认更新源 GitHub API 修正 refs 路径；内部页 query 字段白名单；翻译/剪贴板桥补令牌；首页体检加 24 小时缓存并顺带探测 HTTPS；ZIP 重名不覆盖。"
+  "sha256": "42ea28807e76d71042e759f2e6539aa5a485b8c75e3f0cf42504d4e940817227",
+  "notes": "更新下载改前台服务，进程被杀可按 .part 续；206 校验 Content-Range，完整分片先本地 SHA256；安装校验改证书集合并删坏包；新增导出安装包；首页体检只在全部完成后缓存并加重新体检；HTTPS 失败一次性回原 http；点选/翻译/审查/找地址/面板/录制补桥令牌；私有更新目录只留两版；provider 只暴露 APK。"
 }
