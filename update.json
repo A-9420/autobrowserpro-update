@@ -1,10 +1,10 @@
 {
-  "versionCode": 537,
-  "versionName": "4.21.16",
-  "url": "https://aka.doubaocdn.com/s/NtgMcBQluq",
-  "apkUrl": "https://aka.doubaocdn.com/s/NtgMcBQluq",
+  "versionCode": 538,
+  "versionName": "4.21.17",
+  "url": "https://aka.doubaocdn.com/s/7uhbz1vE6W",
+  "apkUrl": "https://aka.doubaocdn.com/s/7uhbz1vE6W",
   "size": 24393540,
   "sizeText": "23.2 MB",
-  "sha256": "e629d5f033253df6469bdf00b118ebb6696b469de47cf1aa55528accad73fb7c",
-  "notes": "更新检查失败会标注缓存时间；安装未知应用权限改为应用内说明并自动续装；发布闭环校验版本/大小/SHA256/签名/对齐/源码包；构建保持可复现。"
+  "sha256": "f170eeb17592e661b35f4924ad19688b190675181c8445eff1cdbf36acf8d16e",
+  "notes": "统一更新状态机；下载失败或前台服务受限时 JobScheduler 指数退避补跑；SSL 例外按主机限时 10 分钟；发布校验支持 CDN 回读；构建保持可复现。"
 }
