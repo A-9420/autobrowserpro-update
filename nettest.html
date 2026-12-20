@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>AbpNet 代理体测试</title></head>
+<body style="font:17px/1.7 sans-serif;padding:14px;background:#fff">
+<h3>4.21.44 · POST 走代理 实测</h3>
+<div id="d" style="color:#06c"></div>
+<div id="r" style="color:#111"></div>
+<script>
+var d=document.getElementById('d');
+d.innerHTML += 'AbpNet=' + (typeof window.AbpNet) + ' · shim=' + (window.__abpShim||'-') + ' · state=' + (window.__abpState||'-') + '<br>';
+try { d.innerHTML += 'cfg=' + (window.AbpNet ? window.AbpNet.cfg() : 'no') + '<br>'; } catch(e) { d.innerHTML += 'cfg err ' + e + '<br>'; }
+function log(s){ document.getElementById('r').innerHTML += s + '<br>'; }
+fetch('https://httpbin.org/post', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({hello:'abp-fetch'})})
+  .then(function(r){ return r.text().then(function(t){ log('fetch POST -> ' + r.status + ' ' + t.replace(/\s+/g,' ').slice(0,110)); }); })
+  .catch(function(e){ log('fetch POST 失败: ' + e); });
+var x = new XMLHttpRequest();
+x.open('POST','https://httpbin.org/post');
+x.setRequestHeader('Content-Type','application/x-www-form-urlencoded');
+x.onload=function(){ log('xhr POST -> ' + x.status + ' ' + String(x.responseText).replace(/\s+/g,' ').slice(0,110)); };
+x.onerror=function(){ log('xhr POST 出错 status=' + x.status); };
+x.send('hello=abp-xhr&n=42');
+</script></body></html>
