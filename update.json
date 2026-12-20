@@ -1,11 +1,11 @@
 {
-  "versionCode": 549,
-  "versionName": "4.21.28",
-  "url": "https://aka.doubaocdn.com/s/dznIAtWdAd",
-  "apkUrl": "https://aka.doubaocdn.com/s/dznIAtWdAd",
+  "versionCode": 550,
+  "versionName": "4.21.29",
+  "url": "https://aka.doubaocdn.com/s/bFPyCVWlX2",
+  "apkUrl": "https://aka.doubaocdn.com/s/bFPyCVWlX2",
   "size": 24426308,
   "sizeText": "23.3 MB",
-  "sha256": "eeb4b79f166f215c44035c94e4f221b34d208309c1626e3664922fdeb00002ab",
+  "sha256": "23d5ccf442a1c24ccfe183802c15ea00dd3b8ba1ec4e76b214cf52983a85d681",
   "channel": "stable",
-  "notes": "更新链路七期：装完更新会回到更新前那个页面，不再被丢回首页。安装包来源校验：清单里的包地址不是官方域名就直接拦下不下载。新增「更新通道」：稳定版/尝鲜版可切换。打开「更新走代理」后自动从池子里挑最快的节点，三个都不通就走直连，省掉点了开关反而更慢的情况。诊断日志新增「耗时」行，每个源慢在哪一眼看出。工程侧：锚点校验改成 check 模式，缺项直接失败；新增 docs/releases.md 发布清单；release.sh 支持 --dry 预演；自查支持 --only 单段，改一处只跑一段。"
+  "notes": "修掉顶部「两个卡片」：地址框原来自己带边框、渐变和圆角，套在顶栏卡片里就是两层边框，现在改成透明输入区，顶栏只剩一张卡片。地址文字与星标、按钮的左右间距重新调过。自查新增 [3.37] 段：地址框不得有描边、背景必须透明，防止以后改样式又把第二张卡带回来。"
 }
