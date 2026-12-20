@@ -1,11 +1,11 @@
 {
-  "versionCode": 559,
-  "versionName": "4.21.38",
-  "url": "https://aka.doubaocdn.com/s/Uo1wF6Hd0a",
-  "apkUrl": "https://aka.doubaocdn.com/s/Uo1wF6Hd0a",
-  "size": 24450884,
+  "versionCode": 560,
+  "versionName": "4.21.39",
+  "url": "https://aka.doubaocdn.com/s/S9EDuUU6eU",
+  "apkUrl": "https://aka.doubaocdn.com/s/S9EDuUU6eU",
+  "size": 24454980,
   "sizeText": "23.3 MB",
-  "sha256": "bb420ab85248eda192be555688c3fa6a2037376899505ad760e7d94532b7b5f3",
+  "sha256": "49c0d0ff9ccadbbd7f8d5611f785df677b6cac475bf698363127e4897d467b2e",
   "channel": "stable",
-  "notes": "节点源从 22 条扩到 257 条，逐条 curl 实测 HTTP 200 且内容非空才收录：全球聚合池分片 63 条、按国家地区维度 102 条、jsDelivr 国内可访问镜像 43 条、GitHub 全量列表 43 条、直连 API 6 条。新增「深度抓取」：180 秒窗口、96 路并发、全量去重、条数不设上限，单次可入池数万条。socks4 源整源跳过；单源超时收紧到 2.8s/4.5s、体积上限 2MB；修掉源计数把注释行算进去的 bug。"
+  "notes": "节点池改成自己养自己。新增健康账本 proxy_health.txt（最近成功/最近检测/连续失败/成功失败数/平均延迟，上限 6 万条），「检测可用」默认改走增量补测：只测没测过或超过 24 小时的，3 分钟预算，结果增量合并进可用表，中途停止不丢、下次续跑。自动淘汰：连续失败 3 次或 24 小时未再成功的移出主池并归档到 proxy_dead.txt；新增「清理死节点」按钮。网页请求的真实成败也写进账本，不靠人工检测。可用列表改按地区分组，同国家连在一起、组内按延迟。修了国家码取错段导致永远识别成 ?? 的 bug。"
 }
