@@ -1,10 +1,10 @@
 {
-  "versionCode": 543,
-  "versionName": "4.21.22",
-  "url": "https://aka.doubaocdn.com/s/82jRVVWRpg",
-  "apkUrl": "https://aka.doubaocdn.com/s/82jRVVWRpg",
-  "size": 24401732,
+  "versionCode": 544,
+  "versionName": "4.21.23",
+  "url": "https://aka.doubaocdn.com/s/lt0to2WB1D",
+  "apkUrl": "https://aka.doubaocdn.com/s/lt0to2WB1D",
+  "size": 24409924,
   "sizeText": "23.3 MB",
-  "sha256": "4373d4d75c23604b5ca498fa4e82bd6daac415ee7c4e18b68154fdf98598f918",
-  "notes": "修复三处收口缺陷：设置里的「更新日志与诊断」原来点了没反应，现已接通；断网时会拿旧缓存顶替、却报「已是最新版」，现在明确提示「没连上网」并给出缓存时间与重试；「检查更新」那一行改为实时显示上次检查时间与结果，不用再进日志页翻。"
+  "sha256": "06fc974af494ddf2212b1603b98109622cf1a7b4b3fec6a91dd4aae96b742a92",
+  "notes": "更新链路二期：多源不再押注一个——按历史成败给每个源打分，成功过的优先，挂了自动降级，失败弹窗新增「换源重试」；单源 3 秒、总超时 8 秒，检查不再干等 13 秒。下载通知显示速度与剩余时间，可暂停/继续，全程断点续传；新增「自动下载更新包」「仅 WiFi 自动下载」。安装器里取消安装后通知可一键重试，被单位策略禁装时会说明原因并给出设置入口。版本号改为单一真源，构建前自动拦不一致；出包自动归档签名指纹，源码包与 APK 版本交叉校验。"
 }
