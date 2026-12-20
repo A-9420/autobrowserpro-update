@@ -1,11 +1,11 @@
 {
-  "versionCode": 563,
-  "versionName": "4.21.42",
-  "url": "https://aka.doubaocdn.com/s/VtAPIwju56",
-  "apkUrl": "https://aka.doubaocdn.com/s/VtAPIwju56",
-  "size": 24459076,
+  "versionCode": 564,
+  "versionName": "4.21.43",
+  "url": "https://aka.doubaocdn.com/s/SglUvWalPj",
+  "apkUrl": "https://aka.doubaocdn.com/s/SglUvWalPj",
+  "size": 24463238,
   "sizeText": "23.3 MB",
-  "sha256": "8af4318dd08d4cd82088445573bb0c4f8bd178d7645c01434f72d85a1060b213",
+  "sha256": "1857d38df1c21cc6bf8a7d9179582a2ca97bb1b94d0761fe01e7f69a9aeee90b",
   "channel": "stable",
-  "notes": "手动节点不再冒充可用：保存的节点只进节点池，点「检测可用」真测过、真通了才算「已测可用」，堵住「检测说能用、实际全不能用」这条口子。4.21.41 真机修过的七条全部保留：首页更新源徽标文案、面板实底不穿透、拉节点失败如实报、手动节点真正入池、连接失败中文化、裸域名 https 优先、下载完自动安装默认开。"
+  "notes": "网页里的 POST/JSON 请求现在真的走代理，而且每个窗口还是各走各的线路，互不影响。整页表单直传、文件上传这类拿不到请求体的仍直连并单独计数；已发出但读响应失败的绝不重放，避免重复提交。顺带修掉：空节点显示「（未配置）」、保存后输入框不清空导致地址拼在一起。"
 }
