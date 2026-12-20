@@ -1,11 +1,11 @@
 {
-  "versionCode": 561,
-  "versionName": "4.21.40",
-  "url": "https://aka.doubaocdn.com/s/qZcjVlUDnU",
-  "apkUrl": "https://aka.doubaocdn.com/s/qZcjVlUDnU",
+  "versionCode": 562,
+  "versionName": "4.21.41",
+  "url": "https://aka.doubaocdn.com/s/XNfE2h6jX3",
+  "apkUrl": "https://aka.doubaocdn.com/s/XNfE2h6jX3",
   "size": 24459076,
   "sizeText": "23.3 MB",
-  "sha256": "ab675be7c25ca307cfb51cc046cc5b963f583e56f87b5dc17226b8743c17fcbf",
+  "sha256": "124373c2773ef58f46a698df6d4d5263b48e8ec1e5205bdbac671de9aeb01b01",
   "channel": "stable",
-  "notes": "检测判定对齐真实浏览器。修两个真实误判：1) TLS 建连只验证书链不验主机名（createSocket 的 host 只做 SNI），节点中间人用任意受信 CA 证书也能过、检测判可用但 WebView 真打开失败；现在 SOCKS5 两条 TLS 路径都设 endpointIdentificationAlgorithm=HTTPS。2) 只看状态码会被伪造 200 骗过，现在探测要校验响应体（robots 必含 user-agent、204 必空体、其它要像网页/JSON）。新增节点五项体检：端口可达/代理握手/CONNECT 443/TLS+域名+内容校验，逐项 PASS/FAIL，能直接看出是只支持 http、已失效、还是要账密。"
+  "notes": "真机全栈实跑后修的一版。①首页版本旁不再显示孤零零的「全部失败」，改成「更新源全部失败 / N 个失败 / 正常 / 未测」。②所有面板、弹窗改成实底，快捷菜单/窗口/脚本/改名/拉节点不再透出底层网页文字。③拉节点一条没拿到时直接说「拉取失败」，并提示先确认手机能上网、再点「源诊断」。④手动节点「保存并生效」真正写进节点池，不再出现「池内 0 条、当前节点却有值」。⑤「测试当前/查出口 IP」的连接失败改中文，界面不冒英文异常。⑥裸域名默认 https，打不开自动回落 http。⑦「下载完自动安装」默认开启且显示一致，下完直接拉起安装器。"
 }
