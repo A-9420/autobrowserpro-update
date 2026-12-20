@@ -1,11 +1,11 @@
 {
-  "versionCode": 566,
-  "versionName": "4.21.45",
-  "url": "https://aka.doubaocdn.com/s/2z4YcalzcV",
-  "apkUrl": "https://aka.doubaocdn.com/s/2z4YcalzcV",
+  "versionCode": 568,
+  "versionName": "4.21.47",
+  "url": "https://aka.doubaocdn.com/s/WDHhjiwoWu",
+  "apkUrl": "https://aka.doubaocdn.com/s/WDHhjiwoWu",
   "size": 24467334,
   "sizeText": "23.3 MB",
-  "sha256": "82653ea3d2af19ef62b7ab3de0fd36bc2560f0f4ae070c21c5cfec4e97cc6ad8",
+  "sha256": "afdc0a5f943ae3a935814c138e1bb80f4301a2da5e72411a741cd6ffca75f2e0",
   "channel": "stable",
-  "notes": "上一版把请求体代理只挂在 SOCKS5 分支，HTTP 节点（含 HTTPS 经 CONNECT 出去的页面）漏了，真机上 POST 仍直连。本版三处主线全部做文档头垫片注入，真机实测：XHR/fetch POST 均 200、state=on。每窗独立线路不变。整页表单直传、文件上传这类拿不到请求体的仍直连并单独计数；已发出未读成功的绝不重放。顺带修掉「池内 1 条、可用节点显示 0 条」的列表不刷新。"
+  "notes": "代理的「可用」改成真能出外网：经节点打境外 204 要通、出口 IP 不能在中国大陆；只能开国内站的单独标黄不算可用，百度不再充当判据。真机修四处：批量检测最后一小批从不执行（显示共测 0 条）、并发硬夹 64（一千条五分钟测不完）、测试当前仍打百度（假节点报成功）、可用条数把未测的算进去。节点源 257→594 条，全部本机实测 200。"
 }
