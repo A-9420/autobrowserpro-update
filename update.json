@@ -1,11 +1,11 @@
 {
-  "versionCode": 558,
-  "versionName": "4.21.37",
-  "url": "https://aka.doubaocdn.com/s/RuBpXGL7lA",
-  "apkUrl": "https://aka.doubaocdn.com/s/RuBpXGL7lA",
+  "versionCode": 559,
+  "versionName": "4.21.38",
+  "url": "https://aka.doubaocdn.com/s/Uo1wF6Hd0a",
+  "apkUrl": "https://aka.doubaocdn.com/s/Uo1wF6Hd0a",
   "size": 24450884,
   "sizeText": "23.3 MB",
-  "sha256": "f5a21e2ff80f417fbf4656140a5ec0230c26674e2aaa8e01a63c6a1a13063e75",
+  "sha256": "bb420ab85248eda192be555688c3fa6a2037376899505ad760e7d94532b7b5f3",
   "channel": "stable",
-  "notes": "长按窗口改名弹窗新增「网络出口」：第一行直写「是否走代理：是/否」，随后写清线路（HTTP/SOCKS5、主机:端口、有无账号密码）、来源（本窗独立线路/跟随全局/全局已保存但未启用）、按当前网址判定是否命中直连白名单，SOCKS5 线路如实提示只代理 GET/HEAD、POST 与 WebSocket 仍直连。新增「查出口 IP」按本窗这条真实线路发一次请求，返回出口 IP、国家地区、运营商，不通时直接说哪里不通。同时显示本次已走代理次数与流量。"
+  "notes": "节点源从 22 条扩到 257 条，逐条 curl 实测 HTTP 200 且内容非空才收录：全球聚合池分片 63 条、按国家地区维度 102 条、jsDelivr 国内可访问镜像 43 条、GitHub 全量列表 43 条、直连 API 6 条。新增「深度抓取」：180 秒窗口、96 路并发、全量去重、条数不设上限，单次可入池数万条。socks4 源整源跳过；单源超时收紧到 2.8s/4.5s、体积上限 2MB；修掉源计数把注释行算进去的 bug。"
 }
