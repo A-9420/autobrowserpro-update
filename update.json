@@ -1,11 +1,11 @@
 {
-  "versionCode": 556,
-  "versionName": "4.21.35",
-  "url": "https://aka.doubaocdn.com/s/PNRFaYEjqC",
-  "apkUrl": "https://aka.doubaocdn.com/s/PNRFaYEjqC",
+  "versionCode": 557,
+  "versionName": "4.21.36",
+  "url": "https://aka.doubaocdn.com/s/mfrbDuo2UJ",
+  "apkUrl": "https://aka.doubaocdn.com/s/mfrbDuo2UJ",
   "size": 24446788,
   "sizeText": "23.3 MB",
-  "sha256": "73dce89f28ff2c6479a210570dc17e9b38f3d3bdb154146e022b03cad5324f76",
+  "sha256": "3edc489954e40117ae59537539f7587bc674435232351a370d26ae7783a7b2fb",
   "channel": "stable",
-  "notes": "检测提速：换成两阶段筛选，不再逐条等超时。第一阶段用 SocketChannel + Selector 非阻塞 TCP 探活，一批 300 个、1.5 秒一批，端口不通的直接判死；第二阶段只对端口通的做代理验证，线程池上限 512 且按存活数按需创建。单节点探测从两个目标 5+5 秒收紧到一个目标 2.5+3 秒；线程建不出来时自动退到 32 路备胎池，不再闪退。「检测可用」全量检测同样改用快速探测。预计一千条从五分钟以上降到十几到二十几秒。"
+  "notes": "修掉「检测可用但全都用不了」。根因：探测只测 http，免费节点大量只能转发明文、不支持 CONNECT 443，而网页几乎全 HTTPS，所以检测通过的都是假可用。现在改为 HTTPS 优先：必须 CONNECT 443 并完成 TLS 握手拿到 2xx/3xx 才算可用，失败再试备用 HTTPS 目标。只支持 HTTP 的节点标成「× 仅支持 HTTP」不删池；一键检测、单条测速、测当前节点、一键最优、检测可用全部走同一套 HTTPS 判定。换节点自动清连接池、清旧账号密码并立即重载当前页。检测过程恢复实时刷新：只重画变化的行，80ms 合并。可用节点数会变少，但都是真能打开网页的。"
 }
