@@ -1,11 +1,11 @@
 {
-  "versionCode": 569,
-  "versionName": "4.21.48",
-  "url": "https://aka.doubaocdn.com/s/7SrOHGVfuN",
-  "apkUrl": "https://aka.doubaocdn.com/s/7SrOHGVfuN",
-  "size": 24471430,
+  "versionCode": 570,
+  "versionName": "4.21.49",
+  "url": "https://aka.doubaocdn.com/s/27NFViHVF9",
+  "apkUrl": "https://aka.doubaocdn.com/s/27NFViHVF9",
+  "size": 24475526,
   "sizeText": "23.3 MB",
-  "sha256": "48dd61f5b934042e99eaf817d8012c1105ddee5576451ca382ef40081b80b0dd",
-  "notes": "节点左侧徽标从 ✓ 换成「外 / 内」：外=经节点打境外 204 通且出口不在中国大陆，内=只能到国内站或能连境外但出口在墙内，没测过带「?」。排序把能出外网的置顶；头部「N 条可用 / 池内 M 条　外 X · 内 Y」实时分账；代理页状态行显示出口归属；「测试当前」直说出口在哪。真机三档全验：内（仅国内）、内（出口 CN）、外（出口 US 置顶）。同时修副标题混进状态位、国家栏没优先用实测出口两个显示 bug。",
+  "sha256": "1955065802e40615a5810606b5a0a1c936d2bb3900fe7050f5ecb8efdb4f099e",
+  "notes": "整池探活换方法：单 Selector 固定窗口连续补位，删掉「凑满 300 + 等 1500ms」的批式等待，也不再加线程（512/256 大线程是崩溃根因）。真机 985 条 4.1 秒、242 条每秒，旧实现同比 5 分钟级；并发窗口实测越大越慢（900 并发 8.7s、4 片并行 11.9s），故固定单分片 600。撞 EMFILE 自动砍半窗口、节点退回重排，不再误判端口全不通；判活先认地区再打 204，CN 直接落出口在墙内；检测可断点续跑；节点不再显示 host:port|??。",
   "channel": "stable"
 }
