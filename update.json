@@ -1,11 +1,11 @@
 {
-  "versionCode": 557,
-  "versionName": "4.21.36",
-  "url": "https://aka.doubaocdn.com/s/mfrbDuo2UJ",
-  "apkUrl": "https://aka.doubaocdn.com/s/mfrbDuo2UJ",
-  "size": 24446788,
+  "versionCode": 558,
+  "versionName": "4.21.37",
+  "url": "https://aka.doubaocdn.com/s/RuBpXGL7lA",
+  "apkUrl": "https://aka.doubaocdn.com/s/RuBpXGL7lA",
+  "size": 24450884,
   "sizeText": "23.3 MB",
-  "sha256": "3edc489954e40117ae59537539f7587bc674435232351a370d26ae7783a7b2fb",
+  "sha256": "f5a21e2ff80f417fbf4656140a5ec0230c26674e2aaa8e01a63c6a1a13063e75",
   "channel": "stable",
-  "notes": "修掉「检测可用但全都用不了」。根因：探测只测 http，免费节点大量只能转发明文、不支持 CONNECT 443，而网页几乎全 HTTPS，所以检测通过的都是假可用。现在改为 HTTPS 优先：必须 CONNECT 443 并完成 TLS 握手拿到 2xx/3xx 才算可用，失败再试备用 HTTPS 目标。只支持 HTTP 的节点标成「× 仅支持 HTTP」不删池；一键检测、单条测速、测当前节点、一键最优、检测可用全部走同一套 HTTPS 判定。换节点自动清连接池、清旧账号密码并立即重载当前页。检测过程恢复实时刷新：只重画变化的行，80ms 合并。可用节点数会变少，但都是真能打开网页的。"
+  "notes": "长按窗口改名弹窗新增「网络出口」：第一行直写「是否走代理：是/否」，随后写清线路（HTTP/SOCKS5、主机:端口、有无账号密码）、来源（本窗独立线路/跟随全局/全局已保存但未启用）、按当前网址判定是否命中直连白名单，SOCKS5 线路如实提示只代理 GET/HEAD、POST 与 WebSocket 仍直连。新增「查出口 IP」按本窗这条真实线路发一次请求，返回出口 IP、国家地区、运营商，不通时直接说哪里不通。同时显示本次已走代理次数与流量。"
 }
