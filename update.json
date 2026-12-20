@@ -1,11 +1,11 @@
 {
-  "versionCode": 555,
-  "versionName": "4.21.34",
-  "url": "https://aka.doubaocdn.com/s/bN8OzZOgon",
-  "apkUrl": "https://aka.doubaocdn.com/s/bN8OzZOgon",
+  "versionCode": 556,
+  "versionName": "4.21.35",
+  "url": "https://aka.doubaocdn.com/s/PNRFaYEjqC",
+  "apkUrl": "https://aka.doubaocdn.com/s/PNRFaYEjqC",
   "size": 24446788,
   "sizeText": "23.3 MB",
-  "sha256": "f564263c7a1b5bdd915403d29ab0e519bae77e69126b56efae2f21ea62f9067e",
+  "sha256": "73dce89f28ff2c6479a210570dc17e9b38f3d3bdb154146e022b03cad5324f76",
   "channel": "stable",
-  "notes": "修复「一键检测 + 识别国家」闪退。整条链路一次性定位出 7 处问题并全部修完：检测并发从 256 降到 12（全量检测封顶 24），256 条线程在手机上会 pthread_create 失败直接杀进程，这是主因；回调改串行，不再 256 线程同时写界面缓存把 HashMap 写坏；两个缓存换并发容器；点检测先拍快照，后台不再和界面抢同一个列表；识别结果做长度与空值保护；失效节点从逐条全表重写改为结束时批量删一次；节点战况查询加内存缓存，不再每画一行读一次文件（上版新引入的卡顿点）。列表刷新、回调、收尾全部加兜底，单点异常只记日志不再闪退。"
+  "notes": "检测提速：换成两阶段筛选，不再逐条等超时。第一阶段用 SocketChannel + Selector 非阻塞 TCP 探活，一批 300 个、1.5 秒一批，端口不通的直接判死；第二阶段只对端口通的做代理验证，线程池上限 512 且按存活数按需创建。单节点探测从两个目标 5+5 秒收紧到一个目标 2.5+3 秒；线程建不出来时自动退到 32 路备胎池，不再闪退。「检测可用」全量检测同样改用快速探测。预计一千条从五分钟以上降到十几到二十几秒。"
 }
