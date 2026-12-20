@@ -1,11 +1,11 @@
 {
-  "versionCode": 564,
-  "versionName": "4.21.43",
-  "url": "https://aka.doubaocdn.com/s/SglUvWalPj",
-  "apkUrl": "https://aka.doubaocdn.com/s/SglUvWalPj",
-  "size": 24463238,
+  "versionCode": 566,
+  "versionName": "4.21.45",
+  "url": "https://aka.doubaocdn.com/s/2z4YcalzcV",
+  "apkUrl": "https://aka.doubaocdn.com/s/2z4YcalzcV",
+  "size": 24467334,
   "sizeText": "23.3 MB",
-  "sha256": "1857d38df1c21cc6bf8a7d9179582a2ca97bb1b94d0761fe01e7f69a9aeee90b",
+  "sha256": "82653ea3d2af19ef62b7ab3de0fd36bc2560f0f4ae070c21c5cfec4e97cc6ad8",
   "channel": "stable",
-  "notes": "网页里的 POST/JSON 请求现在真的走代理，而且每个窗口还是各走各的线路，互不影响。整页表单直传、文件上传这类拿不到请求体的仍直连并单独计数；已发出但读响应失败的绝不重放，避免重复提交。顺带修掉：空节点显示「（未配置）」、保存后输入框不清空导致地址拼在一起。"
+  "notes": "上一版把请求体代理只挂在 SOCKS5 分支，HTTP 节点（含 HTTPS 经 CONNECT 出去的页面）漏了，真机上 POST 仍直连。本版三处主线全部做文档头垫片注入，真机实测：XHR/fetch POST 均 200、state=on。每窗独立线路不变。整页表单直传、文件上传这类拿不到请求体的仍直连并单独计数；已发出未读成功的绝不重放。顺带修掉「池内 1 条、可用节点显示 0 条」的列表不刷新。"
 }
