@@ -5,7 +5,7 @@
   "apkUrl": "https://aka.doubaocdn.com/s/RTYNAl9xQI",
   "size": 24479622,
   "sizeText": "23.3 MB",
-  "sha256": "PENDING",
+  "sha256": "8f4a76c5d41f6c16518ebd429150d81b22d298bb7165f81b378771d7c6a12dae",
   "notes": "修「GitHub 登录页来回跳 / net::ERR_TOO_MANY_REDIRECTS」——根因是我们自己的 Cookie 隔离层，不是站点封你。① 切窗时原来先把系统里该站点的 Cookie 全删一遍、再只写回容器里抓到的快照，HttpOnly/刚下发的会话 Cookie 不在快照里，等于每次切窗都把登录态抹掉；现在只补写、不删。② 主框架被容器 Cookie 直连且不跟随跳转，Set-Cookie 只进了容器没同步系统，下一跳带着旧 cookie 会话对不上就成环；现在 Set-Cookie 双写（容器 + 系统 CookieManager 同步并 flush），代理链路同样处理。③ 新增登录/鉴权白名单：/login /signin /oauth /device /sessions /sso /passport /auth /2fa 命中等即不接管，整段交回 WebView 原生 Cookie 栈，GitHub 设备登录、谷歌/微软登录都走这条路。④ 错误页「跳转次数过多」改成分两种情况说明，并加处置建议：菜单里关一次「每窗 Cookie 隔离」再打开，或用系统浏览器登录。应急：旧版本可在菜单里清空本窗 Cookie 后重开链接。没动代理链路、检测判据、代理页结构、更新链路。",
   "channel": "stable"
 }
