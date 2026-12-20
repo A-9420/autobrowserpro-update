@@ -1,11 +1,11 @@
 {
-  "versionCode": 577,
-  "versionName": "4.21.56",
-  "url": "https://aka.doubaocdn.com/s/nmmrZW7Atk",
-  "apkUrl": "https://aka.doubaocdn.com/s/nmmrZW7Atk",
+  "versionCode": 578,
+  "versionName": "4.21.57",
+  "url": "https://aka.doubaocdn.com/s/RTYNAl9xQI",
+  "apkUrl": "https://aka.doubaocdn.com/s/RTYNAl9xQI",
   "size": 24479622,
   "sizeText": "23.3 MB",
-  "sha256": "ea0523a7ba2d8b22e57ee419e90d865d35e00d7e9f99d54ab02ce813099b84a4",
-  "notes": "修 danger 按钮「同色叠同色」导致文字隐形，并把 4.21.55 的抽屉结构逐屏验完。① 「清空池」等 danger 按钮原来文字也染成 danger 色、压在 danger 底色上等于隐形（4.21.55 真机只剩一块浅粉块）；现在文字改白字、底色压深一档（left darken 0.52 / right 0.34，白字对比度≈5.6:1），全应用 danger 按钮一起变清楚。② 4.21.55 的结构改动真机复核通过：可用节点抽屉（标题行「⌄ 展开 / ⌃ 收起」整行可点，收起只留标题 + 外/内/池内标签，徽标进标题行不再贴卡边）、手动节点抽屉默认收起（展开后 4 按钮 2×2，「清空池」完整在屏内）、整页单层滚动（列表固定 320dp 自己滚，不再被裁、页脚不压列表）、分区标题 12dp 不再压按钮发光边。③ 清理死节点双口径沿用 4.21.55：点按钮先统计再选「测过判死 / 老账本」。没动检测判据、代理链路、更新链路、设置页结构。",
+  "sha256": "PENDING",
+  "notes": "修「GitHub 登录页来回跳 / net::ERR_TOO_MANY_REDIRECTS」——根因是我们自己的 Cookie 隔离层，不是站点封你。① 切窗时原来先把系统里该站点的 Cookie 全删一遍、再只写回容器里抓到的快照，HttpOnly/刚下发的会话 Cookie 不在快照里，等于每次切窗都把登录态抹掉；现在只补写、不删。② 主框架被容器 Cookie 直连且不跟随跳转，Set-Cookie 只进了容器没同步系统，下一跳带着旧 cookie 会话对不上就成环；现在 Set-Cookie 双写（容器 + 系统 CookieManager 同步并 flush），代理链路同样处理。③ 新增登录/鉴权白名单：/login /signin /oauth /device /sessions /sso /passport /auth /2fa 命中等即不接管，整段交回 WebView 原生 Cookie 栈，GitHub 设备登录、谷歌/微软登录都走这条路。④ 错误页「跳转次数过多」改成分两种情况说明，并加处置建议：菜单里关一次「每窗 Cookie 隔离」再打开，或用系统浏览器登录。应急：旧版本可在菜单里清空本窗 Cookie 后重开链接。没动代理链路、检测判据、代理页结构、更新链路。",
   "channel": "stable"
 }
