@@ -1,11 +1,11 @@
 {
-  "versionCode": 560,
-  "versionName": "4.21.39",
-  "url": "https://aka.doubaocdn.com/s/S9EDuUU6eU",
-  "apkUrl": "https://aka.doubaocdn.com/s/S9EDuUU6eU",
-  "size": 24454980,
+  "versionCode": 561,
+  "versionName": "4.21.40",
+  "url": "https://aka.doubaocdn.com/s/qZcjVlUDnU",
+  "apkUrl": "https://aka.doubaocdn.com/s/qZcjVlUDnU",
+  "size": 24459076,
   "sizeText": "23.3 MB",
-  "sha256": "49c0d0ff9ccadbbd7f8d5611f785df677b6cac475bf698363127e4897d467b2e",
+  "sha256": "ab675be7c25ca307cfb51cc046cc5b963f583e56f87b5dc17226b8743c17fcbf",
   "channel": "stable",
-  "notes": "节点池改成自己养自己。新增健康账本 proxy_health.txt（最近成功/最近检测/连续失败/成功失败数/平均延迟，上限 6 万条），「检测可用」默认改走增量补测：只测没测过或超过 24 小时的，3 分钟预算，结果增量合并进可用表，中途停止不丢、下次续跑。自动淘汰：连续失败 3 次或 24 小时未再成功的移出主池并归档到 proxy_dead.txt；新增「清理死节点」按钮。网页请求的真实成败也写进账本，不靠人工检测。可用列表改按地区分组，同国家连在一起、组内按延迟。修了国家码取错段导致永远识别成 ?? 的 bug。"
+  "notes": "检测判定对齐真实浏览器。修两个真实误判：1) TLS 建连只验证书链不验主机名（createSocket 的 host 只做 SNI），节点中间人用任意受信 CA 证书也能过、检测判可用但 WebView 真打开失败；现在 SOCKS5 两条 TLS 路径都设 endpointIdentificationAlgorithm=HTTPS。2) 只看状态码会被伪造 200 骗过，现在探测要校验响应体（robots 必含 user-agent、204 必空体、其它要像网页/JSON）。新增节点五项体检：端口可达/代理握手/CONNECT 443/TLS+域名+内容校验，逐项 PASS/FAIL，能直接看出是只支持 http、已失效、还是要账密。"
 }
