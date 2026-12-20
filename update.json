@@ -1,11 +1,11 @@
 {
-  "versionCode": 554,
-  "versionName": "4.21.33",
-  "url": "https://aka.doubaocdn.com/s/o0xQhkSrpU",
-  "apkUrl": "https://aka.doubaocdn.com/s/o0xQhkSrpU",
-  "size": 24442692,
+  "versionCode": 555,
+  "versionName": "4.21.34",
+  "url": "https://aka.doubaocdn.com/s/bN8OzZOgon",
+  "apkUrl": "https://aka.doubaocdn.com/s/bN8OzZOgon",
+  "size": 24446788,
   "sizeText": "23.3 MB",
-  "sha256": "f65b9ddcecb463e14142ce031e7b9902829c8bf2bf671d9b6e6c5510bb31e02a",
+  "sha256": "f564263c7a1b5bdd915403d29ab0e519bae77e69126b56efae2f21ea62f9067e",
   "channel": "stable",
-  "notes": "SOCKS5 连接复用：同一个节点、同一个站点，握手一次后把连接留给后续请求用，不再每个图片脚本都重新握手，页面加载明显加快。只在报文边界归还：必须长度明确且正好读完，半截数据绝不入池；每条连接最多再被用一次、闲置 15 秒自动关；服务器要求 close 或返回 5xx 不入池；POST 全部新开连接，杜绝串包；池里拿到死连接会自动用新连接重试一次，你感觉不到；换节点时整池清空。代理页与诊断包新增「连接复用：命中/入池/空闲」计数。"
+  "notes": "修复「一键检测 + 识别国家」闪退。整条链路一次性定位出 7 处问题并全部修完：检测并发从 256 降到 12（全量检测封顶 24），256 条线程在手机上会 pthread_create 失败直接杀进程，这是主因；回调改串行，不再 256 线程同时写界面缓存把 HashMap 写坏；两个缓存换并发容器；点检测先拍快照，后台不再和界面抢同一个列表；识别结果做长度与空值保护；失效节点从逐条全表重写改为结束时批量删一次；节点战况查询加内存缓存，不再每画一行读一次文件（上版新引入的卡顿点）。列表刷新、回调、收尾全部加兜底，单点异常只记日志不再闪退。"
 }
