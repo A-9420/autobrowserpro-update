@@ -1,11 +1,11 @@
 {
-  "versionCode": 578,
-  "versionName": "4.21.57",
-  "url": "https://aka.doubaocdn.com/s/RTYNAl9xQI",
-  "apkUrl": "https://aka.doubaocdn.com/s/RTYNAl9xQI",
-  "size": 24479622,
+  "versionCode": 579,
+  "versionName": "4.21.58",
+  "url": "https://aka.doubaocdn.com/s/VHrl2F5Ox1",
+  "apkUrl": "https://aka.doubaocdn.com/s/VHrl2F5Ox1",
+  "size": 24483718,
   "sizeText": "23.3 MB",
-  "sha256": "8f4a76c5d41f6c16518ebd429150d81b22d298bb7165f81b378771d7c6a12dae",
-  "notes": "修「GitHub 登录页来回跳 / net::ERR_TOO_MANY_REDIRECTS」——根因是我们自己的 Cookie 隔离层，不是站点封你。① 切窗时原来先把系统里该站点的 Cookie 全删一遍、再只写回容器里抓到的快照，HttpOnly/刚下发的会话 Cookie 不在快照里，等于每次切窗都把登录态抹掉；现在只补写、不删。② 主框架被容器 Cookie 直连且不跟随跳转，Set-Cookie 只进了容器没同步系统，下一跳带着旧 cookie 会话对不上就成环；现在 Set-Cookie 双写（容器 + 系统 CookieManager 同步并 flush），代理链路同样处理。③ 新增登录/鉴权白名单：/login /signin /oauth /device /sessions /sso /passport /auth /2fa 命中等即不接管，整段交回 WebView 原生 Cookie 栈，GitHub 设备登录、谷歌/微软登录都走这条路。④ 错误页「跳转次数过多」改成分两种情况说明，并加处置建议：菜单里关一次「每窗 Cookie 隔离」再打开，或用系统浏览器登录。应急：旧版本可在菜单里清空本窗 Cookie 后重开链接。没动代理链路、检测判据、代理页结构、更新链路。",
+  "sha256": "a772355e57fbd1057a0a7e1717cc4ff23c07260e5c400b9d430f9d545b86c9b1",
+  "notes": "4.21.58：①浮层不再透字——浏览器标识弹层/窗口列表/抽屉面板的玻璃底全部压成实底（主题 card 只有 95%、surface2 只有 90%），压在网页上不再透出下层文字；②第 1 窗固定系统标识——首个窗口永远报手机系统默认 UA，不跟全局切换、不吃智能标识、不参与轮转分配与补齐不重复，标识弹层与标识中心都有「固定」标记；③登录/鉴权页（/login /oauth /device …）不再自动翻译，少一层干扰；④工程：锚点 482 条，自查新增 [3.63]（8 正 3 反）。升级请先卸载旧版清数据再全新安装。",
   "channel": "stable"
 }
