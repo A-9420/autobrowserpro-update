@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-21",
+  "author": "AutoBrowserPro",
+  "items": [
+    {
+      "id": "baidu-search",
+      "name": "百度搜索（关键词直给）",
+      "cat": "搜索",
+      "site": "baidu.com",
+      "desc": "打开百度首页，往搜索框打一个关键词并回车，再往下翻一屏看结果。改脚本里的关键词就能换成自己的词。",
+      "tags": ["搜索", "百度", "通用"],
+      "steps": [
+        { "say": "navigate", "url": "https://www.baidu.com/" },
+        { "say": "wait", "ms": 900 },
+        { "say": "input", "sel": "#kw", "val": "自动浏览器", "label": "搜索框" },
+        { "say": "key", "key": "Enter" },
+        { "say": "wait", "ms": 1400 },
+        { "say": "scroll", "dy": 420 }
+      ]
+    }
+  ]
+}
