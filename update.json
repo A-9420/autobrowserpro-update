@@ -1,11 +1,11 @@
 {
-  "versionCode": 586,
-  "versionName": "4.21.65",
-  "url": "https://aka.doubaocdn.com/s/XFqiOSYbrU",
-  "apkUrl": "https://aka.doubaocdn.com/s/XFqiOSYbrU",
-  "size": 24487814,
+  "versionCode": 587,
+  "versionName": "4.21.66",
+  "url": "https://aka.doubaocdn.com/s/6ikKSK2byq",
+  "apkUrl": "https://aka.doubaocdn.com/s/6ikKSK2byq",
+  "size": 24491910,
   "sizeText": "23.3 MB",
-  "sha256": "f0499bb6978da3b6b04eedfb8a9ea4d587a75dc83ec493c8706081cb35318250",
-  "notes": "4.21.65：查「你不是每版都做冗余检查吗？怎么还有这么多」。原因说清楚：出包自查 480 多条断言全是「该在的还在吗」（正向 grep），删漏的东西不会让任何一条变红；4.21.50 那份冗余清单只落成一份 md、没变成脚本，所以 14 个版本没人再扫第二遍，11 项一个没少，还新长出 2 个（uaPinNote、trans.js 的 hide）。这一版把「该没的还在」也变成断言。\n清掉：7 个未使用 import、死方法 isAuthoritative / pageRunExpr / 无参 proxyObj() / sectionLabel / uaPinNote、死常量 PROBE_HTTPS_ALT、死 JS trOne 与 hide；rec_text 只删 android:id（删整块会让「● 录制中…」消失，只剩 ✕）。\n合并口径分叉（有行为变化）：safeName 原来两份——下载链路把 \"..\" 折成 \".\" 后放行（..evil.apk → evil.apk），安装链路直接拒绝，现在统一 FileSafe.name() 严格拒绝 → invalid.apk；safeDir 三份（两份是死代码）并成 FileSafe.dir()，目录名语义不变；readAll 两份并成 IoUtil，关闭异常沿用静默吞掉。\n机制：新增 tools/redundancy.py 五类扫描（未使用 import / 死方法 / 跨文件同体 / 死 JS / 未引用 id）+ 白名单（ab.js 的 scroll、bottom 是对外 API），自查 [3.77] 冗余必须为 0 才算通过。顺手修两个工具坑：扫描器首版先删注释再删字符串，\"https://\" 里的 // 会吃掉整行代码把正常调用的方法判死（126→16→0）；sync-version.sh 会把注释里的版本号改成新号（史实被冲错），改成注释一律不动并还原了 60 处。\n验证：自查 4.21.65 结论通过、[5] 无问题、[3.77] 0 项；FileSafe 10 条脱离 Android 的单元测试 ALL-PASS；真机（卸旧清数据全新装 vc586）首页正常显 v4.21.65、首页搜索框 127.0.0.1:8099/r1 走完跳转链、logcat 无 JS 错误与崩溃。测试机无外网，下载/安装分支走不到，那部分以上面的单元测试为准。升级请先卸载旧版清数据再全新安装。",
+  "sha256": "897cf0be288fa71ac69423f8701e3703478198a8fe44a9788047192c76802c8d",
+  "notes": "4.21.66：照你圈的两张图改。① 代理页「外 29 / 内 62」从只报数的小标签变成按钮：外 N / 内 N / 全部 N，可点、蓝底高亮、点完有 Toast 回执，点进去就是按分类过滤的滚动列表；分类只有一个入口 applyMode，切数据、重排行、同步计数、重建地址→行号映射都在里面，检测中的整表刷新/单行回填/行点击/长按全走当前分类。首版点了没反应，logcat 定位到真因：老代码「池里 0 条就提前 return」的短路卡在按钮后面，空池时分类函数根本没挂上，按钮全哑火；删掉短路，空态只留一份并上移到按钮下，自查加反断言盯住。\n② 修「不同步」：锁定标识原来只改界面不落盘；补了落盘才发现补错了盘——补的 saveData 写的是脚本数据，窗口快照由 saveWindowSnapshot 写，所以 force-stop 后锁会回退成「锁定标识」。现在锁/清除/保存/快捷切换/标识中心两处 共六处都写窗口快照。另外保存后行内不转 ⟳、冷窗改标识不生效、行内 ✓ 永远是建表那刻的字（实测转圈 13 秒不回来）、徽标被截成「iPhone …」「UC 浏…」，四条一起修：统一入口 setWinUa，行状态存引用后就地改字，徽标改品牌短名（UC/夸克/QQ/微信/百度/搜狗/Opera/三星/华为/小米/OPPO/vivo…），认不出再按平台收（Win/Mac/Lin/iOS/And/鸿蒙/氧OS）。\n③ 本窗标识标题行右侧加「快捷切换 ›」：点开是内置标识一览，每条名称 + UA 前 58 字 + 切换/当前，当前项高亮，点一条立即只改本窗，底部可「恢复跟随全局标识」；系统固定标识的窗口不给这个按钮。\n验证：真机 Redmi（Android 15，先卸旧清数据全新装 vc587）代理分类三态 + Toast 正常、快捷切换弹层可用、切 iPhone 后徽标变 iOS、force-stop 重启后 UA 与「已锁定」都保持、行内 ⟳ 加载完回收 ✓。测试机无外网，节点真实出境与下载安装分支测不到，那部分靠链路审计。升级请先卸载旧版清数据再全新安装。",
   "channel": "stable"
 }
