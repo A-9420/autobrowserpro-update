@@ -1,0 +1,33 @@
+AutoBrowserPro v4.22.0（vc590）｜Flux「极夜霓虹」UI 从 0 构建
+
+【本版主题】
+界面从 0 重做，新建原创设计体系 Flux（3D + 现代 + 潮流）：深空青紫底板 + 真 3D 深度（透视地网格 / 三块不同 z 的悬浮玻璃板 / 顶光暗角 / 尘埃粒子）+ 霓虹流光（紫→青只在关键动作）。
+不是给旧皮肤换色，也不是抄现成库：全部材质由 Canvas 每帧现算，Choreographer 帧循环不可见自动停帧。
+
+【关键改动】
+1. 新包 ui/flux 7 个文件：FluxTokens / FluxDraw / FluxScene / FluxSurface / FluxButton / FluxMotion / FluxKit
+2. UiKit 退化为纯转发层（签名不变），全工程 500+ 调用点零改动接入新视觉
+3. 旧 DepthBackdropView（306 行伪 3D）整文件删除，避免同一玻璃两份实现
+4. ThemePack 重写：单一种子 + 15 族色相偏移，取代 15 套 × 20 个手写色板
+5. activity_main.xml 整文件重写（id 与层级一字不动）：fx_page_frame 圆角玻璃框 + clipToOutline、fx_nav_center 中心凸起键
+6. 18 个 drawable 按 Flux 重写（layer-list 立体侧壁）、styles.xml 改深色 Material NoActionBar
+7. 首页 / 错误页 / 拦截页换深空玻璃风，首页 JS 与全部功能入口一个字没动
+8. 旧品牌残留清理：DREAM UI→FLUX、LOCATION ENGINE·4.21→FLUX·LOCATE、纹样族/山河云纹→光效族/极夜星河，并入自查断言
+
+【文件与校验】
+AutoBrowserPro-4.22.0.apk        24508446  a3b88852443ef79f178264e64191e6fd8ee48a83cd561e21f3d34da4aaaa222f
+AutoBrowserPro-4.22.0-完整源码.zip  7726695  3395185d5d7d4b647aaa07c98160eb1a16a2328ee750fcb4d92645b1a56bda37
+update.json                      2796     2e039903fe19194d1cba2e2d03b6f97835d012ab7c550e8182457031aa9e4e3f
+
+【下载】
+APK         https://aka.doubaocdn.com/s/fqIAwOHCm9
+源码包      https://aka.doubaocdn.com/s/wnRTxbbr24
+update.json https://aka.doubaocdn.com/s/O5Wuifi50O
+本次更新    https://aka.doubaocdn.com/s/ztc6Ywh1mg
+设计说明    https://aka.doubaocdn.com/s/a4VEVuTKIJ
+
+【验证】
+真机 Redmi 23049RAD8C / Android 15：先 pm uninstall com.vmb.auto 清数据，再全新安装；aapt2 与 dumpsys 双核 versionCode=590 / versionName=4.22.0；启动→首页→快捷菜单→设置→定位页逐屏截图通过。
+受限：测试机无外网（更新源全部失败属预期）；大字号 1.3 与按下态截图取证未完成，不写通过。
+
+安装提示：升级请先卸载旧版清数据，再全新安装本包。
