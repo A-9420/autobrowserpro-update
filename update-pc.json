@@ -1,11 +1,13 @@
 {
   "version": "1.0.1",
   "versionName": "1.0.1",
-  "url": "",
-  "size": 0,
-  "sizeText": "",
-  "sha256": "",
-  "notes": "自动浏览器 Pro · 电脑版 1.0.1（首发）。",
+  "url": "https://aka.doubaocdn.com/s/y2hok2JU3E",
+  "size": 115172617,
+  "sizeText": "109.8 MB",
+  "sha256": "e31cd6a188cb9c157b749ba97e8419cd55e84b37dd168de2f6e12cf888884318",
+  "source": "https://aka.doubaocdn.com/s/8Fg5U4Nzcm",
+  "readme": "https://aka.doubaocdn.com/s/yucMjyxsGq",
+  "notes": "电脑版 1.0.1（首发）。相对 1.0.0 修了四个真问题：① 窗口尺寸按屏幕可用区钳制，网页区域改由主进程按窗口实际内容尺寸 + 界面四周占位计算，最大化/还原/拖动缩放/进出全屏都立刻重排，1280×800 机型不再把「前往」与脚本/批量/定位/下载/设置按钮切到屏幕外；② 宽度 ≤1120 时五个面板按钮收进「⋯」由右侧抽屉接管，≤900/≤760 再逐级收敛，网页网格同步 3→2→1 列；③ 新建电脑版专属版本清单 update-pc.json，默认更新源改 jsDelivr 加速源 + GitHub 原始源双镜像兜底，不再读手机版 update.json（原来返回 302 报「检查失败: HTTP 302」）；④ 每次启动与窗口几何变化写一行 %APPDATA%\\AutoBrowserPro\\diag.log，便于排障。功能口径与手机版 4.22.0 对齐：多窗口 Cookie 容器隔离、地址栏、录制回放、批量跑窗、代理与证书开关、定位换色、下载、更新检查。Windows x64 便携包，解压双击 AutoBrowserPro.exe 即可，无需 Java/Node/联网装依赖。",
   "channel": "stable",
   "platform": "win32-x64"
 }
