@@ -1,11 +1,11 @@
 {
-  "versionCode": 579,
-  "versionName": "4.21.58",
-  "url": "https://aka.doubaocdn.com/s/VHrl2F5Ox1",
-  "apkUrl": "https://aka.doubaocdn.com/s/VHrl2F5Ox1",
+  "versionCode": 580,
+  "versionName": "4.21.59",
+  "url": "https://aka.doubaocdn.com/s/FavNdqtFmh",
+  "apkUrl": "https://aka.doubaocdn.com/s/FavNdqtFmh",
   "size": 24483718,
   "sizeText": "23.3 MB",
-  "sha256": "a772355e57fbd1057a0a7e1717cc4ff23c07260e5c400b9d430f9d545b86c9b1",
-  "notes": "4.21.58：①浮层不再透字——浏览器标识弹层/窗口列表/抽屉面板的玻璃底全部压成实底（主题 card 只有 95%、surface2 只有 90%），压在网页上不再透出下层文字；②第 1 窗固定系统标识——首个窗口永远报手机系统默认 UA，不跟全局切换、不吃智能标识、不参与轮转分配与补齐不重复，标识弹层与标识中心都有「固定」标记；③登录/鉴权页（/login /oauth /device …）不再自动翻译，少一层干扰；④工程：锚点 482 条，自查新增 [3.63]（8 正 3 反）。升级请先卸载旧版清数据再全新安装。",
+  "sha256": "51e7009ecc82f2f754fd66c44741016c89b78a7b57f5f90314756aebaf97106d",
+  "notes": "4.21.59：①外部链接不再「点了没反应」——从别的 App 分享过来的纯文本网址会被抠出来打开（正文/标题/剪贴板/HTML 都摸一遍），非网页 scheme（intent:// market:// 等）不再静默吞掉而是提示一句再交回系统，外部链接进来会先收起窗口列表面板；②错误页地址栏与刷新回真实网址——以前地址栏写 file:///android_asset/home/err.html?u=…、和页面里「网址」那行对不上，现在地址栏直接显示真实失败地址，点刷新/⟳ 重打真实网址而不是重载错误页；③错误页新增「链路」一行：这一跳是「走代理 · host:port」还是「直连（代理未开启）」，超时文案补上境外站需代理的说明；④工程：自查新增 [3.64]（13 正 1 反）。升级请先卸较旧版清数据再全新安装。",
   "channel": "stable"
 }
