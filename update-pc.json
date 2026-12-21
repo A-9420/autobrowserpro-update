@@ -1,13 +1,20 @@
 {
-  "version": "1.2.0",
-  "versionName": "1.2.0",
-  "url": "https://aka.doubaocdn.com/s/TSRevbitUW",
-  "size": 115193301,
+  "version": "1.3.0",
+  "versionName": "1.3.0",
+  "url": "https://aka.doubaocdn.com/s/Mc4NxrY7Rj",
+  "size": 115222364,
   "sizeText": "109.9 MB",
-  "sha256": "9de3434653245a1dea032bf33e9fb097ac8c06d40c28bb52d46154f70666a011",
-  "source": "https://aka.doubaocdn.com/s/AczrVNf80f",
-  "readme": "https://aka.doubaocdn.com/s/zSNNqW5LTo",
-  "notes": "电脑版 1.2.0：规划的功能一次做齐。① 双材质：浅色「霜白霓虹」+ 深色 / 跟随系统三档，只换 token，霓虹色相仍跟城市族走；② 脚本市场：jsDelivr→GitHub 原始源→随包内置三级兜底，10 条现成脚本可看步骤、导入、全部导入、按名字去重；③ 取字与截图：一个矩形既能框选取字（按行合并、带链接与图片）也能截图，另有整页取字、截可视区、截整页，可复制 / 存 txt；④ 页面缩放 50%–300%，Ctrl+滚轮与快捷键，新标签沿用；⑤ 代理测试：独立会话发真请求，回报通/不通、直连还是代理、状态码与耗时；⑥ 数据清理三键（Cookie/缓存/全清）；⑦ 下载暂停 / 继续 / 取消与清空；⑧ 更新可下载新包并当场复算 sha256 比对；⑨ 隐身窗口（内存分区，关标签即清）；⑩ 页内查找条与 F12 开发者工具；⑪ 窄窗适配重做：最小尺寸放到 640×520，工具收进「⋯」（面板改网页上方独立一行）、≤920 抽屉覆盖式（打开时网页视图让位）、三档矮窗压缩；⑫ 修批量跑窗两个真问题：目标网址替换脚本首个 navigate（不再被脚本顶掉）、Chromium 错误页判失败并跳过；⑬ 修无底色网页暗色下黑字糊暗底，第三方网页统一白底；⑭ 更新检查双镜像取更高版本，CDN 缓存不会把新版挡在门外。Windows x64 便携包，解压双击 AutoBrowserPro.exe，无需 Java/Node。",
+  "sha256": "8660038d00e445d5a8b3cee15c6b11552f45e30a8b597bbad411705d29075e0c",
+  "source": "https://aka.doubaocdn.com/s/3vI1775Rbz",
+  "readme": "https://aka.doubaocdn.com/s/nkByQSShOh",
+  "report": "https://aka.doubaocdn.com/s/LSCNTxDtHY",
+  "linux": {
+    "url": "https://aka.doubaocdn.com/s/mvoArJJxir",
+    "size": 106599894,
+    "sizeText": "101.7 MB",
+    "sha256": "3a2963cbfc592bb48a85660845c2be28ceb8006859665d31248b2915624e321b"
+  },
+  "notes": "电脑版 1.3.0：A/B/C 三档一次做完。① 书签：Ctrl+D 星标、地址栏下书签栏、抽屉可搜可删、导入导出 Netscape HTML 按 URL 去重（上限 5000）；② 历史：自动记录（同 URL 60s 合并计数）、按日分组、搜索、删除/清空（上限 3000）；③ 会话还原：关窗存标签快照，下次启动最多还原 8 个，可关；④ 撤销关闭 Ctrl+Shift+T（栈深 20，跨重启保留）；⑤ 标签增强：搜索（Ctrl+Shift+A/顶栏 ⌕）、静音、拖拽排序、复制、Ctrl+Tab 循环；⑥ 右键菜单扩到 12 项（链接/图片/选中文字/收藏/系统浏览器/检查元素）；⑦ 步骤编辑器：改类型改字段、上下移、删步、加步，保存覆盖原脚本；⑧ 断言 assert：标题/文本/元素/地址四种条件，默认 8s 轮询，超时判失败进报告；⑨ 失败重试：失败步骤最多重试 2 次（600ms 间隔），日志留痕；⑩ 定时巡检：每 N 分钟或每天 HH:MM，隐藏窗口跑 + 系统通知 + 落报告；⑪ 运行报告：手动回放/批量/定时都落报告，逐步结果、耗时、重试、原因，可看全文（上限 200）；⑫ 自更新真替换：解压 staging → 生成 apply-update 脚本 → 旧目录挪 _old → 覆盖 → 起新版，失败自动回滚；开发态拒绝；⑬ 自建下载器：.part + Range 断点续传、断线重试 3 次、并发 1–8、限速 KB/s、暂停/继续/取消/移除、重启后可续传；⑭ 诊断包导出（配置+日志+env.txt 打包）；⑮ 快捷键面板 14 条；⑯ 首启动三步引导；⑰ 代理池与每标签轮换（独立分区，Cookie 互不影响）；⑱ 多窗口：窗口表 + IPC 按 sender 路由；⑲ 另出 Linux x64 包（同源同功能）。修掉自测暴露的 7 个问题：弹层被原生视图压住、标签搜索浮层被地址栏盖住、步骤行溢出、窄窗下载参数行竖排、取消的下载误标可续传、报告步骤只剩类型名、计划表单常显时间框。Windows x64 便携包，解压双击 AutoBrowserPro.exe，无需 Java/Node。",
   "channel": "stable",
   "platform": "win32-x64"
 }
