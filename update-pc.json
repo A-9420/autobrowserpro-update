@@ -1,18 +1,17 @@
 {
-  "version": "1.6.0",
-  "versionName": "1.6.0",
-  "url": "https://aka.doubaocdn.com/s/F1JeGtD47y",
-  "size": 138045034,
-  "sizeText": "131.6 MB",
-  "sha256": "4b691b82aed6d82e5d7701ec9f5f5bcae28869e4c9949cba197abcdb593b64d5",
-  "source": "https://aka.doubaocdn.com/s/ziycNtzYH1",
-  "readme": "https://aka.doubaocdn.com/s/MS0fWC9uQ7",
-  "report": "https://aka.doubaocdn.com/s/viw6kyHmGU",
+  "version": "1.6.1",
+  "versionName": "1.6.1",
+  "url": "https://aka.doubaocdn.com/s/h6JpjSROId",
+  "size": 145114924,
+  "sizeText": "138.4 MB",
+  "sha256": "d7803b530dde7c7d1b2a33fe62bf90edc1ad852e6d175116eef3f4b28dce92a4",
+  "source": "https://aka.doubaocdn.com/s/yBQyFEudJ1",
+  "readme": "https://aka.doubaocdn.com/s/6tws800xfX",
+  "report": "https://aka.doubaocdn.com/s/9YfaxN59LL",
   "linux": {
-    "url": "https://aka.doubaocdn.com/s/4tok4Qj34Y",
-    "size": 128738878,
-    "sizeText": "122.8 MB",
-    "sha256": "b756766a906b165b3be4b31d3e6729484814b3290bb4bab8eaa4d53eff949f2d"
+    "url": "https://aka.doubaocdn.com/s/9X3Ilm16ai",
+    "size": 135810000,
+    "sizeText": "129.5 MB",
+    "sha256": "0de55f2ff813016fa33b4e545d758259d8e1391b8d3639d0d97e017adfc674cf"
   },
-  "notes": "电脑版 1.6.0：把手机版同一个 ddddocr 离线模型（13.6MB onnx + 8210 字符表）装进电脑版——验证码步骤默认自动识码，置信度够（默认 ≥0.55）就直接填进指定输入框并记绿日志，认不准就把结果预填面板转人工，可「重新认一次」或直接跳过；输入框提交的 cap_inline 同样吃自动识码。页面工具新增「图片识字」：识别页面第一张图 / 框选区域 / 整屏，结果可复制，脚本没在跑时也能用。设置新增自动识码开关与最低置信度。脚本面板按手机版重排：全局（执行延迟/循环/失败策略/重试）→ 脚本条（名字+步数）→ 步骤列表（⋮ 类型 参数 步号/重复徽标）→ 执行/读取/添加/⋮。另外更新检查请求带时间戳，绕开 CDN 旧缓存。实测：验证码 7k9m 识别 0.92/22ms，三步脚本全通过，页面回写「已提交 / / 码 7k9m」。1.5.x 的 35 种步骤类型、循环/重复/限次/禁用/重试、分支插入、子脚本替换、多窗绑定、变量、日志、原版中文 JSON 导入导出均不变。Windows/Linux 同源同功能。"
-}
+  "notes": "电脑版 1.6.1：脚本面板按手机版彻底对齐。①删掉抽屉里重复的那排标签，面板头只剩「脚本 · 脚本名 · N 步」+ ✕，切面板统一走顶栏，「⋯」只放顶栏没有的 6 项；②「添加」成了真能加一步的对话框（类型 35 种 + 参数 + 延迟 + 重复 + 上限 + 先关着），确认即追加，库里没脚本时自动建「脚本 N」，点列表行也是同一个框改这一步；③四键语义按手机版：执行→暂停/继续、添加→停止、读取在跑时收起，运行卡未运行时不再挂三个按钮；④「读取」改成从本地 .json / 手机版文本导入；⑤「全局」改成两行式（执行延迟 X 毫秒 / 循环次数 N），点一下弹全局参数浮层；⑥修掉弹层被网页视图遮挡的真实 bug——任何弹层打开都会让网页视图让位。实测：空库点添加自动建脚本 1 步、已有脚本加到 5 步、运行态按钮切换正确、自动识码 7k9m 0.92 回归通过。
