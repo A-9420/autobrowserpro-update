@@ -1,18 +1,18 @@
 {
   "version": "1.6.0",
   "versionName": "1.6.0",
-  "url": "https://aka.doubaocdn.com/s/8FQXG99kD0",
-  "size": 138044927,
+  "url": "https://aka.doubaocdn.com/s/F1JeGtD47y",
+  "size": 138045034,
   "sizeText": "131.6 MB",
-  "sha256": "91892bd1ce508cdfe5b1892140d711cb266260dc7e6207479efb9ab88d2c1859",
-  "source": "https://aka.doubaocdn.com/s/CV9hf1D7cH",
+  "sha256": "4b691b82aed6d82e5d7701ec9f5f5bcae28869e4c9949cba197abcdb593b64d5",
+  "source": "https://aka.doubaocdn.com/s/ziycNtzYH1",
   "readme": "https://aka.doubaocdn.com/s/MS0fWC9uQ7",
-  "report": "https://aka.doubaocdn.com/s/xU422oCoUO",
+  "report": "https://aka.doubaocdn.com/s/viw6kyHmGU",
   "linux": {
-    "url": "https://aka.doubaocdn.com/s/zbHtoeakDT",
-    "size": 128739235,
+    "url": "https://aka.doubaocdn.com/s/4tok4Qj34Y",
+    "size": 128738878,
     "sizeText": "122.8 MB",
-    "sha256": "9d416cfef746740a224ecc5f4427eaeca993a1c711a789523e6e6cc4dbcaedc2"
+    "sha256": "b756766a906b165b3be4b31d3e6729484814b3290bb4bab8eaa4d53eff949f2d"
   },
-  "notes": "电脑版 1.6.0：把手机版同一个 ddddocr 离线模型（13.6MB onnx + 8210 字符表）装进电脑版——验证码步骤默认自动识码，置信度够（默认 ≥0.55）就直接填进指定输入框并记绿日志，认不准就把结果预填面板转人工，可「重新认一次」或直接跳过；输入框提交的 cap_inline 同样吃自动识码。页面工具新增「图片识字」：识别页面第一张图 / 框选区域 / 整屏，结果可复制，脚本没在跑时也能用。设置新增自动识码开关与最低置信度。脚本面板按手机版重排：全局（执行延迟/循环/失败策略/重试）→ 脚本条（名字+步数）→ 步骤列表（⋮ 类型 参数 步号/重复徽标）→ 执行/读取/添加/⋮。实测：验证码 7k9m 识别 0.92/22ms，三步脚本全通过，页面回写「已提交 / / 码 7k9m」。1.5.x 的 35 种步骤类型、循环/重复/限次/禁用/重试、分支插入、子脚本替换、多窗绑定、变量、日志、原版中文 JSON 导入导出均不变。Windows/Linux 同源同功能。"
+  "notes": "电脑版 1.6.0：把手机版同一个 ddddocr 离线模型（13.6MB onnx + 8210 字符表）装进电脑版——验证码步骤默认自动识码，置信度够（默认 ≥0.55）就直接填进指定输入框并记绿日志，认不准就把结果预填面板转人工，可「重新认一次」或直接跳过；输入框提交的 cap_inline 同样吃自动识码。页面工具新增「图片识字」：识别页面第一张图 / 框选区域 / 整屏，结果可复制，脚本没在跑时也能用。设置新增自动识码开关与最低置信度。脚本面板按手机版重排：全局（执行延迟/循环/失败策略/重试）→ 脚本条（名字+步数）→ 步骤列表（⋮ 类型 参数 步号/重复徽标）→ 执行/读取/添加/⋮。另外更新检查请求带时间戳，绕开 CDN 旧缓存。实测：验证码 7k9m 识别 0.92/22ms，三步脚本全通过，页面回写「已提交 / / 码 7k9m」。1.5.x 的 35 种步骤类型、循环/重复/限次/禁用/重试、分支插入、子脚本替换、多窗绑定、变量、日志、原版中文 JSON 导入导出均不变。Windows/Linux 同源同功能。"
 }
