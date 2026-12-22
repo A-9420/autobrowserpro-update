@@ -1,18 +1,18 @@
 {
-  "version": "1.6.1",
-  "versionName": "1.6.1",
-  "url": "https://aka.doubaocdn.com/s/h6JpjSROId",
-  "size": 145114924,
-  "sizeText": "138.4 MB",
-  "sha256": "d7803b530dde7c7d1b2a33fe62bf90edc1ad852e6d175116eef3f4b28dce92a4",
-  "source": "https://aka.doubaocdn.com/s/yBQyFEudJ1",
-  "readme": "https://aka.doubaocdn.com/s/6tws800xfX",
-  "report": "https://aka.doubaocdn.com/s/9YfaxN59LL",
+  "version": "1.6.2",
+  "versionName": "1.6.2",
+  "url": "https://aka.doubaocdn.com/s/5ye92Plc2V",
+  "size": 152184739,
+  "sizeText": "145.1 MB",
+  "sha256": "0de6171b383ee3a5520f20646bb75e50c917ea87633f04bfd1db53bf70e43299",
+  "source": "https://aka.doubaocdn.com/s/XBLwc1UWqc",
+  "readme": "https://aka.doubaocdn.com/s/HN2BOt4w0m",
+  "report": "https://aka.doubaocdn.com/s/5nMeUBVJDy",
   "linux": {
-    "url": "https://aka.doubaocdn.com/s/9X3Ilm16ai",
-    "size": 135810000,
-    "sizeText": "129.5 MB",
-    "sha256": "0de55f2ff813016fa33b4e545d758259d8e1391b8d3639d0d97e017adfc674cf"
+    "url": "https://aka.doubaocdn.com/s/sZ6rnHxbv8",
+    "size": 142886181,
+    "sizeText": "136.3 MB",
+    "sha256": "487dec6d2664c0c97a3d992610b938cac19e22a83349677ca4fac756fbdf5a79"
   },
-  "notes": "电脑版 1.6.1：脚本面板按手机版彻底对齐。删掉抽屉里重复的那排标签，面板头只剩「脚本 · 脚本名 · N 步」+ ✕，切面板统一走顶栏，⋯ 只放顶栏没有的 6 项；「添加」成了真能加一步的对话框（类型 35 种 + 参数 + 延迟 + 重复 + 上限 + 先关着），确认即追加，库里没脚本时自动建「脚本 N」，点列表行也是同一个框改这一步；四键语义按手机版，执行键运行中变暂停、暂停后变继续，添加键在跑时变停止，读取键在跑时收起，运行卡未运行时不再挂三个按钮；读取改成从本地 .json 或手机版文本导入；全局改成两行式（执行延迟 X 毫秒 / 循环次数 N），点一下弹全局参数浮层；另修掉弹层被网页视图遮挡的真实 bug，任何弹层打开都会让网页视图让位。实测：空库点添加自动建脚本并加 1 步、已有脚本加到 5 步、运行态按钮切换正确、自动识码 7k9m 置信度 0.92 回归通过。"
+  "notes": "电脑版 1.6.2：把「添加一步」里两个系统原生下拉全换掉。类型改成抽屉式列表，点开后直接在对话框内向下展开，顶部带搜索框（点击 / 验证码 / 网址 / captcha 都能搜），每项显示中文名 + 英文键名，当前项高亮，暗色滚动条，选中即收起并自动带出该类型的参数标签；失败策略改两段式按钮（失败即停 / 记失败继续），不再弹白底原生菜单。顺手修掉步骤行重复类型名的问题，改成「验证码识别 · 第3个输入框」。实测：搜索验证码只剩一条、选中后参数标签正确、确认追加第 6 步、全局浮层两段式正常。"
 }
