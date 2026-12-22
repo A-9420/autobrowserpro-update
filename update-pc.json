@@ -1,18 +1,18 @@
 {
-  "version": "1.5.1",
-  "versionName": "1.5.1",
-  "url": "https://aka.doubaocdn.com/s/15id3Zosbp",
-  "size": 115319475,
-  "sizeText": "110.0 MB",
-  "sha256": "597feba40fd94929e6fe2e0a2e29f9ee921e1e6e9f4cfb05fb3678c7fd128ae0",
-  "source": "https://aka.doubaocdn.com/s/XCGr6AYtaR",
-  "readme": "https://aka.doubaocdn.com/s/Hrz3OyJlp3",
-  "report": "https://aka.doubaocdn.com/s/4CGxDIRf4z",
+  "version": "1.6.0",
+  "versionName": "1.6.0",
+  "url": "https://aka.doubaocdn.com/s/8FQXG99kD0",
+  "size": 138044927,
+  "sizeText": "131.6 MB",
+  "sha256": "91892bd1ce508cdfe5b1892140d711cb266260dc7e6207479efb9ab88d2c1859",
+  "source": "https://aka.doubaocdn.com/s/CV9hf1D7cH",
+  "readme": "https://aka.doubaocdn.com/s/MS0fWC9uQ7",
+  "report": "https://aka.doubaocdn.com/s/xU422oCoUO",
   "linux": {
-    "url": "https://aka.doubaocdn.com/s/F5OkN8FeYO",
-    "size": 106681977,
-    "sizeText": "101.7 MB",
-    "sha256": "01289e02bd17df7cc75d30ea6734d33e2facd1658b3b63377f693b80ea739222"
+    "url": "https://aka.doubaocdn.com/s/zbHtoeakDT",
+    "size": 128739235,
+    "sizeText": "122.8 MB",
+    "sha256": "9d416cfef746740a224ecc5f4427eaeca993a1c711a789523e6e6cc4dbcaedc2"
   },
-  "notes": "电脑版 1.5.1：在 1.5.0 脚本内核基础上补上手机版「输入框提交」的 cap_inline 联动——这一步先把验证码填进第 N 个输入框（默认第 3 个，可配合输入框在…之后/之前自动定位），再填其它值并提交，不用单独加验证码步骤；字段名与手机版一致（cap_inline / cap_input_index），导出文本里是「本步联动验证码」「验证码写第几个」。实测：3 输入框页面填「甲/乙」+ 码「8899」，页面实际收到「已提交 甲 / 乙 / 码 8899」。1.5.0 的 35 种步骤类型、循环/重复/限次/禁用/重试、分支插入、子脚本替换、多窗绑定、变量、日志、验证码面板、原版中文 JSON 导入导出均不变。Windows/Linux 同源同功能。"
+  "notes": "电脑版 1.6.0：把手机版同一个 ddddocr 离线模型（13.6MB onnx + 8210 字符表）装进电脑版——验证码步骤默认自动识码，置信度够（默认 ≥0.55）就直接填进指定输入框并记绿日志，认不准就把结果预填面板转人工，可「重新认一次」或直接跳过；输入框提交的 cap_inline 同样吃自动识码。页面工具新增「图片识字」：识别页面第一张图 / 框选区域 / 整屏，结果可复制，脚本没在跑时也能用。设置新增自动识码开关与最低置信度。脚本面板按手机版重排：全局（执行延迟/循环/失败策略/重试）→ 脚本条（名字+步数）→ 步骤列表（⋮ 类型 参数 步号/重复徽标）→ 执行/读取/添加/⋮。实测：验证码 7k9m 识别 0.92/22ms，三步脚本全通过，页面回写「已提交 / / 码 7k9m」。1.5.x 的 35 种步骤类型、循环/重复/限次/禁用/重试、分支插入、子脚本替换、多窗绑定、变量、日志、原版中文 JSON 导入导出均不变。Windows/Linux 同源同功能。"
 }
