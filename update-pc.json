@@ -1,18 +1,18 @@
 {
-  "version": "1.4.0",
-  "versionName": "1.4.0",
-  "url": "https://aka.doubaocdn.com/s/eKUkHyjBx7",
-  "size": 115293304,
-  "sizeText": "109.9 MB",
-  "sha256": "91f727c9d1adcc78ec4d815e38da444580d07b07d23f7994f292f7f07ae5f2da",
-  "source": "https://aka.doubaocdn.com/s/zwxgk22vvJ",
-  "readme": "https://aka.doubaocdn.com/s/CMG1HBtHHP",
-  "report": "https://aka.doubaocdn.com/s/tpbJqC09ro",
+  "version": "1.5.0",
+  "versionName": "1.5.0",
+  "url": "https://aka.doubaocdn.com/s/yyx6CPjhJl",
+  "size": 115318425,
+  "sizeText": "110.0 MB",
+  "sha256": "6432f4e23b942f730fb02cfed1e099c73863f95a35486cacff18977f7f99468d",
+  "source": "https://aka.doubaocdn.com/s/36Tzht2Hy3",
+  "readme": "https://aka.doubaocdn.com/s/v1ZYwWj2CG",
+  "report": "https://aka.doubaocdn.com/s/7GhNbErzUa",
   "linux": {
-    "url": "https://aka.doubaocdn.com/s/NJU9wd4tJ5",
-    "size": 106656156,
+    "url": "https://aka.doubaocdn.com/s/3FVetBGaYU",
+    "size": 106681689,
     "sizeText": "101.7 MB",
-    "sha256": "6dbb06a969fa7ef0243f67cacf6fdbdbeb10f9aa97b3ef512af264e80d8a1068"
+    "sha256": "b35db323554850e3a8217fb54ee86cf38211d63775750fa622e197eb33c3b650"
   },
-  "notes": "电脑版 1.4.0：功能对齐手机版 4.22.0。新增四个抽屉面板——标识中心（17 条 UA 预置 + 自定义 + 应用到本窗/全部/恢复，切换即重载）、页面工具（查看源码/保存 HTML/保存纯文本/复制全文/媒体嗅探入下载器/点选元素改文字链接图片颜色字号与隐藏克隆删除高亮复制选择器加入脚本/首页源码编辑与恢复）、代理节点池（每行名字|地址、全部测速、查出口 IP、应用本窗、请求重放留 20 条）、日志面板（版本内核 CPU 内存 进程占用 窗口数 时长、脚本结构自检、渲染与子进程崩溃记录落盘 60 条）；顺手补网页翻译（移植手机版 assets/trans.js 79,758 字节同源引擎，译本页注入/还原原文）与 Cookie 池逐窗统计与单窗清空。手机形态专属不做：OCR 图片识字、APK 安装与应用下载页拦截、相册通知栏系统分享、手机主题族机型库车机、.zdpk 加密脚本包。Windows/Linux 同源同功能。"
+  "notes": "电脑版 1.5.0：脚本内核与手机版 4.22 同构。步骤类型 35 种（手机 30 种全覆盖）：点击文字（完全匹配/第几个/倒数/在…之后/在…之前/等到出现再点）、点击图片、输入框提交（多框逐行填/起始序号/正则/空值保留/按钮文字/输入框范围定位）、点击元素 CSS、输入文本 CSS、按键、滚动、进入网址（内网自动 http）、刷新、后退、前进、新建窗口（代理/UA/绑定脚本自动跑）、关闭窗口、等待文字、断言、固定等待、随机延时、出现文字分支、时间对比、数值判断（小于等于大于）、数值对比、设置全局变量、文字替换、复制到剪贴板、执行 JavaScript、验证码（看图手填后继续）、插入本地脚本、脚本替换、运行插件、控制脚本开关、重置限制次数、脚本说明、脚本提醒、脚本暂停、脚本停止。执行模型：循环次数 0=无限、每步延迟、每步重复、每步限次、每步禁用、失败即停或继续、失败重试、全局变量 ${name}、分支脚本插入、子脚本插入替换、多窗绑定、逐行日志。脚本互通：一条脚本导出手机版原版中文 JSON 复制即可在手机导入，手机导出的文本粘进剪贴板点导入文本即变电脑脚本，电脑录制也产出同构步骤。Windows/Linux 同源同功能。"
 }
