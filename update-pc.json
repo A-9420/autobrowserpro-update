@@ -1,18 +1,18 @@
 {
-  "version": "1.6.2",
-  "versionName": "1.6.2",
-  "url": "https://aka.doubaocdn.com/s/EyIC3WrVpX",
-  "size": 152184746,
+  "version": "1.6.3",
+  "versionName": "1.6.3",
+  "url": "https://aka.doubaocdn.com/s/OvFr2fZ4If",
+  "size": 152185627,
   "sizeText": "145.1 MB",
-  "sha256": "c36142bb65872ce0cdbffba2a665987446aa4f2a5fb244d464db9694cac2f594",
-  "source": "https://aka.doubaocdn.com/s/r92BwD9TZd",
-  "readme": "https://aka.doubaocdn.com/s/HN2BOt4w0m",
-  "report": "https://aka.doubaocdn.com/s/VwRvUzhcyH",
+  "sha256": "6d2c4994e84b862a12f4e6eeb1fb35c6195f7ccbfd33425258a1694d45530569",
+  "source": "https://aka.doubaocdn.com/s/HDjrD5rb38",
+  "readme": "https://aka.doubaocdn.com/s/xu9gIgncx5",
+  "report": "https://aka.doubaocdn.com/s/X2rAY9d93v",
   "linux": {
-    "url": "https://aka.doubaocdn.com/s/YUqNtl3qe5",
-    "size": 142889172,
+    "url": "https://aka.doubaocdn.com/s/ocbhcOuaeb",
+    "size": 142883099,
     "sizeText": "136.3 MB",
-    "sha256": "211b4e9d4df5282fce11146eb188204686dc91c8b33ecb5b77418f1fd8a4544d"
+    "sha256": "62c8dbd81918cad8178fec2220ce609b946d06232155dbd9e2d2acfcec39db95"
   },
-  "notes": "电脑版 1.6.2：把「添加一步」里两个系统原生下拉全换掉。类型改成抽屉式列表，点开后直接在对话框内向下展开，顶部带搜索框（点击 / 验证码 / 网址 / captcha 都能搜），每项显示中文名 + 英文键名，当前项高亮，暗色滚动条；列表高度按窗口自动收，小窗口下「取消 / 更多参数 / 确认添加」不会再被裁掉；失败策略改两段式按钮（失败立停 / 记失败继续），不再弹白底原生菜单。顺手修掉步骤行重复类型名，改成「验证码识别 · 第3个输入框」。"
+  "notes": "电脑版 1.6.3：按安卓 activity_main.xml / row_step.xml 的 dp、sp 原值把脚本面板逐项量化对齐，13 处偏差全部收掉（全局标签 58→66px、全局行距 3→4px、步骤行内距 6→5px、类型到参数 6px 去 gap、脚本条外边距 8→6px、步骤列表边距 8→6px、四键上距 8→10px、⋮ 键 36→34px、抽屉内边距改为 2/6/8px 等），字号与色值保持 XML 原值。实测：无头 820×660 与真机 1280×800 面板行高更紧、标签与数值左对齐、四键等宽，无溢出。"
 }
