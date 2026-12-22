@@ -1,18 +1,18 @@
 {
-  "version": "1.5.0",
-  "versionName": "1.5.0",
-  "url": "https://aka.doubaocdn.com/s/yyx6CPjhJl",
-  "size": 115318425,
+  "version": "1.5.1",
+  "versionName": "1.5.1",
+  "url": "https://aka.doubaocdn.com/s/15id3Zosbp",
+  "size": 115319475,
   "sizeText": "110.0 MB",
-  "sha256": "6432f4e23b942f730fb02cfed1e099c73863f95a35486cacff18977f7f99468d",
-  "source": "https://aka.doubaocdn.com/s/36Tzht2Hy3",
-  "readme": "https://aka.doubaocdn.com/s/v1ZYwWj2CG",
-  "report": "https://aka.doubaocdn.com/s/7GhNbErzUa",
+  "sha256": "597feba40fd94929e6fe2e0a2e29f9ee921e1e6e9f4cfb05fb3678c7fd128ae0",
+  "source": "https://aka.doubaocdn.com/s/XCGr6AYtaR",
+  "readme": "https://aka.doubaocdn.com/s/Hrz3OyJlp3",
+  "report": "https://aka.doubaocdn.com/s/4CGxDIRf4z",
   "linux": {
-    "url": "https://aka.doubaocdn.com/s/3FVetBGaYU",
-    "size": 106681689,
+    "url": "https://aka.doubaocdn.com/s/F5OkN8FeYO",
+    "size": 106681977,
     "sizeText": "101.7 MB",
-    "sha256": "b35db323554850e3a8217fb54ee86cf38211d63775750fa622e197eb33c3b650"
+    "sha256": "01289e02bd17df7cc75d30ea6734d33e2facd1658b3b63377f693b80ea739222"
   },
-  "notes": "电脑版 1.5.0：脚本内核与手机版 4.22 同构。步骤类型 35 种（手机 30 种全覆盖）：点击文字（完全匹配/第几个/倒数/在…之后/在…之前/等到出现再点）、点击图片、输入框提交（多框逐行填/起始序号/正则/空值保留/按钮文字/输入框范围定位）、点击元素 CSS、输入文本 CSS、按键、滚动、进入网址（内网自动 http）、刷新、后退、前进、新建窗口（代理/UA/绑定脚本自动跑）、关闭窗口、等待文字、断言、固定等待、随机延时、出现文字分支、时间对比、数值判断（小于等于大于）、数值对比、设置全局变量、文字替换、复制到剪贴板、执行 JavaScript、验证码（看图手填后继续）、插入本地脚本、脚本替换、运行插件、控制脚本开关、重置限制次数、脚本说明、脚本提醒、脚本暂停、脚本停止。执行模型：循环次数 0=无限、每步延迟、每步重复、每步限次、每步禁用、失败即停或继续、失败重试、全局变量 ${name}、分支脚本插入、子脚本插入替换、多窗绑定、逐行日志。脚本互通：一条脚本导出手机版原版中文 JSON 复制即可在手机导入，手机导出的文本粘进剪贴板点导入文本即变电脑脚本，电脑录制也产出同构步骤。Windows/Linux 同源同功能。"
+  "notes": "电脑版 1.5.1：在 1.5.0 脚本内核基础上补上手机版「输入框提交」的 cap_inline 联动——这一步先把验证码填进第 N 个输入框（默认第 3 个，可配合输入框在…之后/之前自动定位），再填其它值并提交，不用单独加验证码步骤；字段名与手机版一致（cap_inline / cap_input_index），导出文本里是「本步联动验证码」「验证码写第几个」。实测：3 输入框页面填「甲/乙」+ 码「8899」，页面实际收到「已提交 甲 / 乙 / 码 8899」。1.5.0 的 35 种步骤类型、循环/重复/限次/禁用/重试、分支插入、子脚本替换、多窗绑定、变量、日志、验证码面板、原版中文 JSON 导入导出均不变。Windows/Linux 同源同功能。"
 }
