@@ -1,18 +1,18 @@
 {
   "version": "1.6.2",
   "versionName": "1.6.2",
-  "url": "https://aka.doubaocdn.com/s/5ye92Plc2V",
-  "size": 152184739,
+  "url": "https://aka.doubaocdn.com/s/EyIC3WrVpX",
+  "size": 152184746,
   "sizeText": "145.1 MB",
-  "sha256": "0de6171b383ee3a5520f20646bb75e50c917ea87633f04bfd1db53bf70e43299",
-  "source": "https://aka.doubaocdn.com/s/XBLwc1UWqc",
+  "sha256": "c36142bb65872ce0cdbffba2a665987446aa4f2a5fb244d464db9694cac2f594",
+  "source": "https://aka.doubaocdn.com/s/r92BwD9TZd",
   "readme": "https://aka.doubaocdn.com/s/HN2BOt4w0m",
   "report": "https://aka.doubaocdn.com/s/5nMeUBVJDy",
   "linux": {
-    "url": "https://aka.doubaocdn.com/s/sZ6rnHxbv8",
-    "size": 142886181,
+    "url": "https://aka.doubaocdn.com/s/YUqNtl3qe5",
+    "size": 142889172,
     "sizeText": "136.3 MB",
-    "sha256": "487dec6d2664c0c97a3d992610b938cac19e22a83349677ca4fac756fbdf5a79"
+    "sha256": "211b4e9d4df5282fce11146eb188204686dc91c8b33ecb5b77418f1fd8a4544d"
   },
-  "notes": "电脑版 1.6.2：把「添加一步」里两个系统原生下拉全换掉。类型改成抽屉式列表，点开后直接在对话框内向下展开，顶部带搜索框（点击 / 验证码 / 网址 / captcha 都能搜），每项显示中文名 + 英文键名，当前项高亮，暗色滚动条，选中即收起并自动带出该类型的参数标签；失败策略改两段式按钮（失败即停 / 记失败继续），不再弹白底原生菜单。顺手修掉步骤行重复类型名的问题，改成「验证码识别 · 第3个输入框」。实测：搜索验证码只剩一条、选中后参数标签正确、确认追加第 6 步、全局浮层两段式正常。"
+  "notes": "电脑版 1.6.2：把「添加一步」里两个系统原生下拉全换掉。类型改成抽屉式列表，点开后直接在对话框内向下展开，顶部带搜索框（点击 / 验证码 / 网址 / captcha 都能搜），每项显示中文名 + 英文键名，当前项高亮，暗色滚动条；列表高度按窗口自动收，小窗口下「取消 / 更多参数 / 确认添加」不会再被裁掉；失败策略改两段式按钮（失败立停 / 记失败继续），不再弹白底原生菜单。顺手修掉步骤行重复类型名，改成「验证码识别 · 第3个输入框」。"
 }
