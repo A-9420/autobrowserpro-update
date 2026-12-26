@@ -1,11 +1,11 @@
 {
-  "versionCode": 590,
-  "versionName": "4.22.0",
-  "url": "https://aka.doubaocdn.com/s/fqIAwOHCm9",
-  "apkUrl": "https://aka.doubaocdn.com/s/fqIAwOHCm9",
-  "size": 24508446,
-  "sizeText": "23.3 MB",
-  "sha256": "a3b88852443ef79f178264e64191e6fd8ee48a83cd561e21f3d34da4aaaa222f",
-  "notes": "4.22.0：界面从 0 重构，原创设计体系 Flux「极夜霓虹」（3D + 现代 + 潮流），不是给旧皮肤换色。① 真 3D 底板 FluxScene：透视地网格按灭点收束、随时间从脚下流过；三块玻璃板分远/中/近三层，各自倾角与呼吸+高光扫过；46 颗尘埃粒子近大远小；双极光斑+顶光+暗角。全部 Canvas 每帧现算，无图片、无 alpha 叠图，Choreographer 帧循环在不可见时自动停帧，网页滚动接成视差。② 3D 按钮物理：FluxButton 用 wall 侧壁 + face 面（品牌渐变+玻璃罩+受光边+顶高光），通过 isStateful/onStateChange 响应系统 pressed 自动下沉/回弹（D_PRESS110/D_RELEASE220），不必给每个按钮挂 OnTouchListener。③ 唯一真源、不许重复实现：新增 ui/flux 包 7 个文件（FluxTokens/FluxDraw/FluxScene/FluxSurface/FluxButton/FluxMotion/FluxKit）；UiKit 退化为纯转发层（方法签名不变），全工程 500+ 调用点零改动接入；旧 DepthBackdropView（306 行伪 3D）整文件删除；ThemePack 重写为单一种子+15 族色相偏移，取代 15 套×20 个手写色板，地域族 id/family 名与 SelfTest 断言全部保留。④ 视觉层：activity_main.xml 整文件重写（id 与层级一字不动），新增 fx_page_frame 圆角玻璃框 + clipToOutline（网页裁成一块悬浮玻璃板）、fx_nav_center 中心凸起键；18 个 drawable 全部按 Flux 重写（含 layer-list 立体侧壁）；styles.xml 改深色 Material NoActionBar；首页/错误页/拦截页换深空玻璃风，首页 JS 与功能入口一个字没动。⑤ 清掉旧品牌残留：弹窗小字 DREAM UI→FLUX、定位页 LOCATION ENGINE·4.21→FLUX·LOCATE、纹样族/山河云纹→光效族/极夜星河，并加进自查断言防回归。\n自查：新增 [3.81] 段 28 条断言（体系文件、转发层收敛、旧背景删除、3D 关键字、布局圆角、按钮侧壁、三个 HTML、旧品牌残留），出包前自查末行「自查通过·问题清单无」，冗余扫描 0 项，release check PASS。\n验证：真机 Redmi 23049RAD8C / Android 15，先 pm uninstall 清数据再全新安装 vc590，启动→首页→快捷菜单→设置→定位页逐屏截图通过。\n受限：测试机无外网（更新源全部失败属预期）；大字号 1.3 与按下态截图取证未完成（该机 adb 反复掉线），不写通过，列遗留。升级请先卸载旧版清数据再全新安装。",
+  "versionCode": 593,
+  "versionName": "4.22.3",
+  "url": "https://aka.doubaocdn.com/s/XNpZUSv7SS",
+  "apkUrl": "https://aka.doubaocdn.com/s/XNpZUSv7SS",
+  "size": 24512542,
+  "sizeText": "23.4 MB",
+  "sha256": "b5a31b43dc225e29e6228e813b494b4599ffe9dd5aafc752923f3f3b30360059",
+  "notes": "4.22.3：底栏与菜单按实拍反馈重排。① 底栏「菜单」「窗口」对调——菜单居中第三位、窗口退到第四位，图标/文字/点击逻辑随 id 一起走，不换 id 不用改绑定。② 去掉底栏中心的凸起气泡/胶囊键：删 fx_nav_center 背景与 elevation，窗口键改成和其它四键完全一致的 ui_nav_item + 48dp 等宽（多窗口数量角标 win_badge 保留），底栏现在是五键齐平的玻璃条。③ 快捷菜单从 17 格收敛到 15 格：「分享本页」改名「分享」；「查找本页」移进右上角三点；「复制链接」删除（地址栏长按/分享已能取到链接，功能重复）。menuAction 索引整体前移重映射，copyPageUrl() 无调用者一并删除。④ 右上角三点（pageMenu）现在是：页面属性 / 运行环境 / 截屏 / 日志记录 / 查找，点「查找」弹页内查找框（输入词 → 高亮 + 计数）。⑤ 出包前自查 [3.81] 底栏锚点同步改判：不再要求凸起键，改为「五键等宽 + 菜单居中」，避免本版被旧门禁误判。\n自查：出包前自查全绿（含改判后的底栏断言），redundant 扫描 0 项，smoke PASS，release check PASS；APK 24,512,542 B / sha256 b5a31b43…60059。真机验收（bce0ea8e，先 pm uninstall 清数据再全新装 vc593）：底栏五键等宽无凸起、菜单居中；快捷菜单 15 格且分享、脚本接收箱在位，查找本页与复制链接已消失；进网页后点右上角三点弹出 5 项并成功打开页内查找框。未做：亮色 MODE_LIGHT 仍未开放，等你拍板。升级请先卸载旧版清数据再全新安装。",
   "channel": "stable"
 }
