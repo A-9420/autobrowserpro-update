@@ -1,0 +1,31 @@
+AutoBrowserPro 4.22.4（versionCode 594）
+发布日：2026-12-26
+
+== 本版三条改动 ==
+1）快捷菜单 15 格 → 13 格：删「自动刷新」「分享」，两项搬进网页态右上角三点。menuAction 索引整体前移重映射（12 项之后退出）。
+2）右上角三点 5 项 → 7 项：页面属性 / 运行环境 / 截屏 / 日志记录 / 查找 / 自动刷新 / 分享；自动刷新弹间隔选择（关闭 / 10 秒 / 30 秒 / 1 分钟 / 5 分钟）。
+3）底栏最右「脚本」键去掉画着「ZD」两字的 png，改 TextView 渲染 </>：12sp bold monospace #FFA9B6C8，22×20dp 居中，标签仍是「脚本」。
+
+== 文件与校验 ==
+APK：AutoBrowserPro-4.22.4.apk
+大小：24,512,542 字节
+sha256：a0b8de618bc4e4bf060a9f726db4ed0d3e434075ec8b12a7fa09464c2d83b0c9
+直链：https://aka.doubaocdn.com/s/CRuqYznY6V
+签名指纹 SHA-256：961ac9d934239f9f…（完整值见工程 docs/release.json）
+
+更新源（App 内检查更新）：https://ghproxy.net/https://raw.githubusercontent.com/A-9420/autobrowserpro-update/main/update.json
+
+== 验证 ==
+出包前自查全绿、smoke PASS、release check PASS；APK 可复现（dry 重跑同 sha）。
+真机 bce0ea8e（Redmi 23049RAD8C / Android 15，先 pm uninstall 清数据再全新安装）：
+- 首页底栏最右为 </> + 脚本
+- 快捷菜单 13 格，无自动刷新、无分享
+- 网页态右上角三点弹出 7 项
+- 点「自动刷新」成功弹出间隔选择弹窗
+
+== 未做 ==
+- 亮色 MODE_LIGHT 未开放（待拍板）
+- SEND_MULTIPLE 多选分享未支持
+- 「窗口」入口是否彻底删除待拍板（当前保留功能与入口，仅去掉凸起造型）
+
+升级请先卸载旧版清数据，再全新安装本包。
