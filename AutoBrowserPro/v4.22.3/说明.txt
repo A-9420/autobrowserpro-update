@@ -1,0 +1,31 @@
+AutoBrowserPro v4.22.3（vc593）｜底栏重排与菜单收敛
+
+【本版主题】
+只动界面手感，不动功能内核。五条改动全来自实拍反馈：底栏换位、去掉凸起气泡键、快捷菜单从 17 格收敛到 15 格、查找搬进右上角三点。
+
+【关键改动】
+1. 底栏「菜单」「窗口」对调：现在为 后退 / 前进 / 菜单 / 窗口 / 脚本，菜单居中第三位。只换位置不换 id，btn_list / btn_wins 的点击绑定留在原 id 上，Java 侧零改动。
+2. 去掉底栏中心的凸起气泡键：删 fx_nav_center 背景与 elevation，窗口键改成与其它四键完全一致的 ui_nav_item + 48dp 等宽；底栏变成五键齐平的玻璃条。多窗口数量角标 win_badge 保留，功能与入口都在。
+3. 快捷菜单 17 格→ 15 格：「分享本页」改名「分享」；「查找本页」移入右上角三点；「复制链接」删除（地址栏长按/分享已能取到链接，重复入口）。menuAction 索引整体前移重映射，copyPageUrl() 无调用者一并删除。
+4. 右上角三点（pageMenu）：页面属性 / 运行环境 / 截屏 / 日志记录 / 查找；点「查找」弹原页内查找框（输入词 → 高亮 + 计数）。
+5. 出包前自查 [3.81] 底栏锚点改判：不再要求 fx_nav_center，改为「五键等宽 + 菜单居中」双条件，避免本版被旧门禁误判。
+
+【文件与校验】
+AutoBrowserPro-4.22.3.apk         24512542  b5a31b43dc225e29e6228e813b494b4599ffe9dd5aafc752923f3f3b30360059
+AutoBrowserPro-4.22.3-完整源码.zip  7741397  见 docs/release.json
+update.json                       1983     见下方直链
+
+【下载】
+APK         https://aka.doubaocdn.com/s/XNpZUSv7SS
+源码包      https://aka.doubaocdn.com/s/0qGrUYaabK
+update.json https://aka.doubaocdn.com/s/r7RqvXWqEF
+本次更新    https://aka.doubaocdn.com/s/soiTzGWPjf
+本版说明    https://aka.doubaocdn.com/s/tAUw3QFrfU
+
+【验证】
+真机 Redmi 23049RAD8C / Android 15（bce0ea8e）：先 pm uninstall com.vmb.auto 清数据，再全新安装；aapt2 与 dumpsys 双核 versionCode=593 / versionName=4.22.3。
+逐项截图通过：底栏五键等宽无凸起、菜单居中；快捷菜单 15 格且分享/脚本接收箱在位、查找本页与复制链接已消失；进网页后点右上角三点弹出 5 项，点「查找」成功弹出页内查找框。
+自查：出包前自查全绿、smoke PASS、release check PASS。
+受限：测试机无外网（更新源全部失败属预期）；亮色 MODE_LIGHT 仍未开放，等你拍板。
+
+安装提示：升级请先卸载旧版清数据，再全新安装本包。
