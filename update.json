@@ -1,11 +1,11 @@
 {
-  "versionCode": 593,
-  "versionName": "4.22.3",
-  "url": "https://aka.doubaocdn.com/s/XNpZUSv7SS",
-  "apkUrl": "https://aka.doubaocdn.com/s/XNpZUSv7SS",
+  "versionCode": 594,
+  "versionName": "4.22.4",
+  "url": "https://aka.doubaocdn.com/s/CRuqYznY6V",
+  "apkUrl": "https://aka.doubaocdn.com/s/CRuqYznY6V",
   "size": 24512542,
   "sizeText": "23.4 MB",
-  "sha256": "b5a31b43dc225e29e6228e813b494b4599ffe9dd5aafc752923f3f3b30360059",
-  "notes": "4.22.3：底栏与菜单按实拍反馈重排。① 底栏「菜单」「窗口」对调——菜单居中第三位、窗口退到第四位，图标/文字/点击逻辑随 id 一起走，不换 id 不用改绑定。② 去掉底栏中心的凸起气泡/胶囊键：删 fx_nav_center 背景与 elevation，窗口键改成和其它四键完全一致的 ui_nav_item + 48dp 等宽（多窗口数量角标 win_badge 保留），底栏现在是五键齐平的玻璃条。③ 快捷菜单从 17 格收敛到 15 格：「分享本页」改名「分享」；「查找本页」移进右上角三点；「复制链接」删除（地址栏长按/分享已能取到链接，功能重复）。menuAction 索引整体前移重映射，copyPageUrl() 无调用者一并删除。④ 右上角三点（pageMenu）现在是：页面属性 / 运行环境 / 截屏 / 日志记录 / 查找，点「查找」弹页内查找框（输入词 → 高亮 + 计数）。⑤ 出包前自查 [3.81] 底栏锚点同步改判：不再要求凸起键，改为「五键等宽 + 菜单居中」，避免本版被旧门禁误判。\n自查：出包前自查全绿（含改判后的底栏断言），redundant 扫描 0 项，smoke PASS，release check PASS；APK 24,512,542 B / sha256 b5a31b43…60059。真机验收（bce0ea8e，先 pm uninstall 清数据再全新装 vc593）：底栏五键等宽无凸起、菜单居中；快捷菜单 15 格且分享、脚本接收箱在位，查找本页与复制链接已消失；进网页后点右上角三点弹出 5 项并成功打开页内查找框。未做：亮色 MODE_LIGHT 仍未开放，等你拍板。升级请先卸载旧版清数据再全新安装。",
+  "sha256": "a0b8de618bc4e4bf060a9f726db4ed0d3e434075ec8b12a7fa09464c2d83b0c9",
+  "notes": "4.22.4：快捷菜单再瘦两格、右上角三点补齐两项、底栏「ZD」图标换掉。① 快捷菜单 15 格 → 13 格：删「自动刷新」「分享」，两项搬到网页态右上角三点；menuAction 索引整体前移重映射（0 添加书签 / 1 书签·历史 / 2 刷新 / 3 标识 / 4 录制脚本 / 5 开发者模式 / 6 下载目录 / 7 代理 / 8 设置 / 9 打开本地文件 / 10 清理数据 / 11 脚本接收箱 / 12 退出）。② 右上角三点 5 项 → 7 项：页面属性 / 运行环境 / 截屏 / 日志记录 / 查找 / 自动刷新 / 分享；点「自动刷新」弹间隔选择（关闭 / 每 10 秒 / 每 30 秒 / 每 1 分钟 / 每 5 分钟），点「分享」走系统分享。③ 底栏最右「脚本」键去掉那张画着「ZD」两字的 png（bottombar_home_normal），改成 TextView 直接渲染 </>：12sp、bold、monospace、#FFA9B6C8、22×20dp 居中，下方标签仍是「脚本」。④ 改 menuAction 时漏掉 idx8 的 showSettings()，自查抓到 showSettings 变死方法、冗余扫描 FAIL，补回后全绿。\n自查：出包前自查全绿、smoke PASS、release check PASS；APK 24,512,542 B / sha256 a0b8de61…83b0c9 / vc594；可复现（dry 重跑同 sha）。真机验收（bce0ea8e，先 pm uninstall 清数据再全新装 vc594）：首页底栏最右显示 </> 加「脚本」；快捷菜单 13 格展开且无自动刷新无分享；网页态右上角三点弹出 7 项；点「自动刷新」弹出间隔选择弹窗。受限：测试机外网受限，微博站报 ERR_SSL_BAD_RECORD_MAC_ALERT（站点侧）；亮色 MODE_LIGHT 仍未开放，等你拍板。升级请先卸载旧版清数据再全新安装。",
   "channel": "stable"
 }
