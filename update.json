@@ -1,11 +1,11 @@
 {
-  "versionCode": 595,
-  "versionName": "4.22.5",
-  "url": "https://aka.doubaocdn.com/s/uBl4CK9eRm",
-  "apkUrl": "https://aka.doubaocdn.com/s/uBl4CK9eRm",
+  "versionCode": 596,
+  "versionName": "4.22.6",
+  "url": "https://aka.doubaocdn.com/s/UiGemEq3i8",
+  "apkUrl": "https://aka.doubaocdn.com/s/UiGemEq3i8",
   "size": 24512542,
   "sizeText": "23.4 MB",
-  "sha256": "8e59acb3a21b5c58d9ac1d5c341f2f95dfa59ba746811d5a57a157451dfe4c50",
-  "notes": "4.22.5：去外圈黑边框 + 脚本面板让位顶栏。① 黑边框：page_host 原来铺满全屏、背景是 fx_page_frame（#FF080B14 实色 + 22dp 圆角 + 描边）再配左右 padding 8dp，网页被内缩 8dp，四周就漏出一圈近黑边；本版删掉左右 padding、背景改透明、摘掉 clipToOutline/outlineProvider 圆角裁剪，网页恢复满宽贴边，root 里 index 0 的 FluxSurface 3D 底板这才真正露出来。② 顶栏/底栏左右边距 8dp → 4dp、顶栏上边距 8dp → 6dp、底栏下边距 9dp → 8dp，整屏不再有一圈「框」的感觉。③ 面板顶被顶栏压住：面板 topMargin 原来只给 dp(44)，而顶栏是 marginTop 6dp + 高 52dp = 58dp，加上面板内 paddingTop 10dp，「全局 / 执行延迟」那行被顶栏盖掉一截；本版 topMargin → dp(66)、bottomMargin dp(58) → dp(70)，面板顶从顶栏下沿起排、底也不再咬到悬浮底栏。④ 出包前自查 [3.81] 换判据：原「fx_page_frame + clipToOutline 必须在」正是本版要去掉的东西，改为「出现即 FAIL」＋「page_host 不得左右内缩」＋「面板 topMargin ≥ 60dp」。\n自查：出包前自查全绿、smoke PASS、release check PASS；APK 24,512,542 B / sha256 8e59acb3…dfe4c50 / vc595；可复现（重跑同 sha）。真机验收（bce0ea8e，先 pm uninstall 清数据再全新装 vc595）：百度网页态满宽贴边、左右无深色框、四角无暗角；双击右下角「脚本」展开面板，「全局 / 执行延迟 1500毫秒 / 循环次数」整行完整可见，面板顶在悬浮顶栏下沿、底在悬浮底栏上方。未做：底栏「窗口」键上的蓝色数量角标仍保留（上轮否的是凸起气泡键）；亮色 MODE_LIGHT、SEND_MULTIPLE 多选分享仍未开放。升级请先卸载旧版清数据再全新安装。",
+  "sha256": "294370246f4f676f102f2f7aa09d8c6261c9db282bc60b7613aefb4488a2a976",
+  "notes": "4.22.6：这次才真正去掉网页四周的黑边框。根因不是屏幕边缘，而是 4.22.5 只改了布局里网页容器的内缩，代码里还留着一行 page.setPadding(dp(8), dp(home ? 10 : 66), dp(8), dp(74));，它在「页面加载完成 / 首页与网页切换 / 全屏进出 / 主题切换」4 个调用点上反复执行，每次换页都把左右 8dp、上下 66/74dp 原样写回，布局改动被完全覆盖——你看到的左右各约 40–50px 深色带就是这 8dp 内缩露出的 Flux 3D 底板。本版把该行改为 page.setPadding(0, 0, 0, 0);，网页从 root 顶部铺满上下左右四边，顶栏与底栏（ui_glass_top/ui_glass_bottom 玻璃胶囊，elevation 12/16）改为悬浮覆盖，四周不再有任何底板可漏。取舍：网页顶部/底部少量内容会被悬浮玻璃栏遮住，为手机浏览器通行做法；若要求内容也不被遮，只有「上下让位 + 网页同色填充」另一条路，本版未走。门禁 [3.81] 新增硬判据「page.setPadding(0, 0, 0, 0); 必须存在」，并把功能锚点.txt 与 [3.14] 内联锚点的旧串 dp(home ? 10 : 66) 一并替换。\n真机逐像素复核（bce0ea8e，pm uninstall 清数据后全新装 vc596，百度网页态）：左边缘 y=600/1000/1400/2000 上 x=0,1,2,3,5,8,15,30 全部 (255,255,255)；右边缘同 4 行 x=1079,1078,1076,1072,1066,1058,1046,1036 全部 (255,255,255)；底部最后一行 y=2399 为 (211,211,211) 一线浅灰，是底栏胶囊投影而非底板；顶部 y=111 起即纯白，y≤110 为系统状态栏自身底色。首页深色页同样复核无额外深色带。对照 4.22.5 同位置 x=3~35 为 (45,39,78) 紫色底板，现已消失。顺带核对未回退：网页态右上角三点仍 7 项（页面属性/运行环境/截屏/日志记录/查找/自动刷新/分享）；双击底栏「脚本」面板「全局/执行延迟/循环次数」整行完整可见。\n自查：出包前自查全绿、smoke PASS、release check PASS；APK 24,512,542 B / sha256 2943702…22a976 / vc596，可复现（重跑同 sha）。未做：底栏「窗口」蓝色数量角标仍保留（未拍板删）；亮色 MODE_LIGHT、SEND_MULTIPLE 多选分享未开放；电脑版冻结 0.3。升级请先卸载旧版清数据再全新安装。",
   "channel": "stable"
 }
