@@ -1,11 +1,11 @@
 {
-  "versionCode": 594,
-  "versionName": "4.22.4",
-  "url": "https://aka.doubaocdn.com/s/CRuqYznY6V",
-  "apkUrl": "https://aka.doubaocdn.com/s/CRuqYznY6V",
+  "versionCode": 595,
+  "versionName": "4.22.5",
+  "url": "https://aka.doubaocdn.com/s/uBl4CK9eRm",
+  "apkUrl": "https://aka.doubaocdn.com/s/uBl4CK9eRm",
   "size": 24512542,
   "sizeText": "23.4 MB",
-  "sha256": "a0b8de618bc4e4bf060a9f726db4ed0d3e434075ec8b12a7fa09464c2d83b0c9",
-  "notes": "4.22.4：快捷菜单再瘦两格、右上角三点补齐两项、底栏「ZD」图标换掉。① 快捷菜单 15 格 → 13 格：删「自动刷新」「分享」，两项搬到网页态右上角三点；menuAction 索引整体前移重映射（0 添加书签 / 1 书签·历史 / 2 刷新 / 3 标识 / 4 录制脚本 / 5 开发者模式 / 6 下载目录 / 7 代理 / 8 设置 / 9 打开本地文件 / 10 清理数据 / 11 脚本接收箱 / 12 退出）。② 右上角三点 5 项 → 7 项：页面属性 / 运行环境 / 截屏 / 日志记录 / 查找 / 自动刷新 / 分享；点「自动刷新」弹间隔选择（关闭 / 每 10 秒 / 每 30 秒 / 每 1 分钟 / 每 5 分钟），点「分享」走系统分享。③ 底栏最右「脚本」键去掉那张画着「ZD」两字的 png（bottombar_home_normal），改成 TextView 直接渲染 </>：12sp、bold、monospace、#FFA9B6C8、22×20dp 居中，下方标签仍是「脚本」。④ 改 menuAction 时漏掉 idx8 的 showSettings()，自查抓到 showSettings 变死方法、冗余扫描 FAIL，补回后全绿。\n自查：出包前自查全绿、smoke PASS、release check PASS；APK 24,512,542 B / sha256 a0b8de61…83b0c9 / vc594；可复现（dry 重跑同 sha）。真机验收（bce0ea8e，先 pm uninstall 清数据再全新装 vc594）：首页底栏最右显示 </> 加「脚本」；快捷菜单 13 格展开且无自动刷新无分享；网页态右上角三点弹出 7 项；点「自动刷新」弹出间隔选择弹窗。受限：测试机外网受限，微博站报 ERR_SSL_BAD_RECORD_MAC_ALERT（站点侧）；亮色 MODE_LIGHT 仍未开放，等你拍板。升级请先卸载旧版清数据再全新安装。",
+  "sha256": "8e59acb3a21b5c58d9ac1d5c341f2f95dfa59ba746811d5a57a157451dfe4c50",
+  "notes": "4.22.5：去外圈黑边框 + 脚本面板让位顶栏。① 黑边框：page_host 原来铺满全屏、背景是 fx_page_frame（#FF080B14 实色 + 22dp 圆角 + 描边）再配左右 padding 8dp，网页被内缩 8dp，四周就漏出一圈近黑边；本版删掉左右 padding、背景改透明、摘掉 clipToOutline/outlineProvider 圆角裁剪，网页恢复满宽贴边，root 里 index 0 的 FluxSurface 3D 底板这才真正露出来。② 顶栏/底栏左右边距 8dp → 4dp、顶栏上边距 8dp → 6dp、底栏下边距 9dp → 8dp，整屏不再有一圈「框」的感觉。③ 面板顶被顶栏压住：面板 topMargin 原来只给 dp(44)，而顶栏是 marginTop 6dp + 高 52dp = 58dp，加上面板内 paddingTop 10dp，「全局 / 执行延迟」那行被顶栏盖掉一截；本版 topMargin → dp(66)、bottomMargin dp(58) → dp(70)，面板顶从顶栏下沿起排、底也不再咬到悬浮底栏。④ 出包前自查 [3.81] 换判据：原「fx_page_frame + clipToOutline 必须在」正是本版要去掉的东西，改为「出现即 FAIL」＋「page_host 不得左右内缩」＋「面板 topMargin ≥ 60dp」。\n自查：出包前自查全绿、smoke PASS、release check PASS；APK 24,512,542 B / sha256 8e59acb3…dfe4c50 / vc595；可复现（重跑同 sha）。真机验收（bce0ea8e，先 pm uninstall 清数据再全新装 vc595）：百度网页态满宽贴边、左右无深色框、四角无暗角；双击右下角「脚本」展开面板，「全局 / 执行延迟 1500毫秒 / 循环次数」整行完整可见，面板顶在悬浮顶栏下沿、底在悬浮底栏上方。未做：底栏「窗口」键上的蓝色数量角标仍保留（上轮否的是凸起气泡键）；亮色 MODE_LIGHT、SEND_MULTIPLE 多选分享仍未开放。升级请先卸载旧版清数据再全新安装。",
   "channel": "stable"
 }
