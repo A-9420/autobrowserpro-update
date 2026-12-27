@@ -1,0 +1,30 @@
+AutoBrowserPro 4.22.5（vc595）
+
+一、本版改动（只改你圈出的两处）
+1) 外圈黑边框拆掉：page_host 原本铺满全屏、背景是 #FF080B14 实色圆角板，左右又各内缩 8dp，网页被挤进去 8dp，四周就漏出一圈近黑边、四角还有 22dp 圆角暗角。本版取消左右内缩、背景改透明、去掉圆角裁剪，网页满宽贴边。
+   同时顶栏/底栏左右边距 8dp → 4dp、顶栏上 8dp → 6dp、底栏下 9dp → 8dp。
+2) 面板让位顶栏：面板 topMargin dp(44) → dp(66)、bottomMargin dp(58) → dp(70)；「全局 / 执行延迟 1500毫秒 / 循环次数」整行不再被顶栏压住，底也不再咬到悬浮底栏。
+3) 出包前自查 [3.81] 换判据：出现 fx_page_frame / clipToOutline 即 FAIL；page_host 不得左右内缩；面板 topMargin ≥ 60dp。
+
+二、产物
+APK           AutoBrowserPro-4.22.5.apk  24,512,542 B
+sha256        8e59acb3a21b5c58d9ac1d5c341f2f95dfa59ba746811d5a57a157451dfe4c50
+versionCode   595（versionName 4.22.5）
+源码包        AutoBrowserPro-4.22.5-完整源码.zip  7.35 MB / 157 文件
+
+三、下载
+APK       https://aka.doubaocdn.com/s/uBl4CK9eRm
+源码包    https://aka.doubaocdn.com/s/200qJsP3Lu
+本次更新  https://aka.doubaocdn.com/s/APg82VIlUG
+版本说明  https://aka.doubaocdn.com/s/hOK0fF9GPI
+update.json https://aka.doubaocdn.com/s/ghIYSD2WcJ
+
+四、验证
+真机 Redmi 23049RAD8C / Android 15（bce0ea8e），先 pm uninstall com.vmb.auto 清数据再全新安装。
+截图逐项通过：首页与百度网页态满宽贴边、左右无深色框、四角无暗角；双击右下角「脚本」展开面板，全局行完整可见。
+自查全绿、smoke PASS、release check PASS；重跑构建同 sha，可复现。
+
+五、未做
+底栏「窗口」键蓝色数量角标仍保留（上轮否的是凸起气泡键）；亮色 MODE_LIGHT、SEND_MULTIPLE 多选分享仍未开放。
+
+安装提示：升级请先卸载旧版清数据，再全新安装本包。
