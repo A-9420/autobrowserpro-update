@@ -1,0 +1,30 @@
+AutoBrowserPro 4.22.14（vc604）版本说明
+
+一、TD-A01 Step 3：窗口域 71 个方法 3103 行 → WinPool
+MainActivity.java 23595 → 20502 行（-3093），WinPool.java 新建 3216 行。宿主对窗口方法的裸调用 0 处（全走 win().xxx()），win() 为懒加载单例。抽取器升级成通用域工具 tools/extract-domain.py（--domain/--class/--entry/--names），支持重载、单行方法、匿名内部类 this 保护、host.new Bridge(...) 实例内部类、import 按需裁剪。
+
+三个坑写回工具：局部 String host（URL 主机名）遮蔽宿主字段时只改编译器报错行、限定成 WinPool.this.host.，不整区间批量替换；new Bridge(vw)/new NetBridge(vw) 改 host.new Bridge(vw)；--slice 改为在同一份内存上删并加区间重叠/首行方法名校验，不合格直接 abort。
+
+二、门禁 171 条红 → 0 条
+性质全是判据锚点过时（方法搬家 + private 放开 + 被加 host. 前缀），功能一条没丢。新工具 tools/fix-anchors.py 让锚点自己找真实归属文件、自动去修饰符（57 行按源码仍含 private 自动保留原样）；功能重复校验.py 改成全包检索 + 不绑修饰符（devConsole 等 15 个核心功能重新纳入）；清掉 8 条拆分后变冗余的 import。新增门禁 [3.89] 七条。
+
+三、TD-A14 JVM 单测（验逻辑）
+tests/junitlite（零依赖断言库 + 反射运行器，不引 JUnit）+ tests/unit 5 个测试类 33 条断言：FileSafe（路径穿越/前导点/严格拒绝）、ListCodec（三段编码往返/竖线净化）、IdentityPool（37 周期调度表/品牌不漏不多）、IoUtil（UTF-8/必须关闭/关闭失败静默）、WinCookieJar（域小写归并/空 Cookie 等于删除/不串窗）。
+单测当场上岗就抓到真 bug：IdentityPool.matches(Chrome, UA) 只判 !contains(Edge)，而 Edge 真实 UA 是 Edg/，且早返回先命中 → Edge 预设被算成 Chrome。已修并写断言守住。
+
+四、TD-A14 仪器化测试（验交互）
+AbpInstrumentation：原生 Instrumentation 同包自测，manifest 一条 instrumentation targetPackage=com.vmb.auto，不引 androidx.test。12 条断言，其中两条硬回归判据：page_host 四边内缩必须为 0（黑边框事故从此由机器守）、win_badge 必须存在（底栏窗口徽标保留）。tests/instrumented.sh 一个用例都没跑到也判失败，防假绿。
+
+五、CI 三 job（.github/workflows/ci.yml）
+unit（JDK17 + android-34 → 单测 + 脚本回环）、instrumented（更新真源取 APK → API 34 模拟器 → 先卸旧版清数据 → am instrument，fail=0 才绿）、gate（锚点 482 条校验、功能重复校验、判据不许绑死单文件、四个拆分类必须在位）。新增门禁 [3.90] 六条，单测是拿退出码当判据。
+
+六、证据（本机实跑）
+build.sh 6 步 0 error；APK 24516638 B（vc604）；门禁自查通过（问题清单为空）；smoke PASS；脚本回环 25/25；JVM 单测 33/33（168ms）；gen-anchors --check 482 条无缺失；aapt2 dump xmltree 里 instrumentation 三属性齐在；dexdump 里 AbpInstrumentation/WinPool/ScriptEngine/AbpBaseActivity 四类齐在。
+
+七、本版没做的
+1) 仪器化 12 条断言未在真机/模拟器实跑（adb devices 空、adb mdns 无发现、设备管理器报未知 USB 设备）；
+2) CI unit/instrumented 两 job 未在 GitHub 实跑，本地只验证脚本与 yml 结构；
+3) build.sh 未进 CI（依赖 libs/ 26M，刻意不进源码包，需先定托管位置）；
+4) TD-A01 Step 4～6 未动，按一步一版推进。
+
+升级请先卸载旧版清数据再全新安装。
