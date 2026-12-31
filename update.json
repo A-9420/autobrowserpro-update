@@ -1,11 +1,11 @@
 {
-  "versionCode": 601,
-  "versionName": "4.22.11",
-  "url": "https://aka.doubaocdn.com/s/VaKwj5FeYz",
-  "apkUrl": "https://aka.doubaocdn.com/s/VaKwj5FeYz",
+  "versionCode": 602,
+  "versionName": "4.22.12",
+  "url": "https://aka.doubaocdn.com/s/EVtIP1KYJC",
+  "apkUrl": "https://aka.doubaocdn.com/s/EVtIP1KYJC",
   "size": 24512542,
   "sizeText": "23.4 MB",
-  "sha256": "20c8dc8b5d5b0d44e33c821e9fbac58becb374a788820c14689d15bde6d8db3c",
-  "notes": "4.22.11：清三项工程账，App 运行时行为零变化（体积仍 23.4MB）。① 跨端基准值表：顶栏多高、圆角多大、字号几 sp 以前散在 CHANGELOG 和各版说明里，电脑版对表要翻旧报告、抄一次错一次；现在新增 tools/gen-baseline.py 从源码直接抽取生成 docs/跨端基准值.md——设计令牌 24 项（圆角 30/22/16/11/8dp、间距 4/8/12/16/20/28dp、字号 9.5/11.5/13.5/14/16.5/21sp、动效 55/110/220/380ms、品牌色相 264/190）、布局基准 5 项（顶栏 52dp、底栏 58dp、chromeBarTop 顶栏底缘+8dp、chromeMenuTop +6dp、网页区 padding 0）、30 类步骤、StepDialog 24 张字段表共 110 项；改代码重跑 tools/gen-baseline.sh 即同步，门禁用 --check 比对，代码改了没重生成就报错。② 交付目录统一：新增 tools/prune-dist.sh，把 APK／完整源码包／本次更新／update.json／版本说明成套复制进 dist/，按版本号只留最近 2 版；release.sh 收尾自动调用，不再只堆在 build/ 里。③ 并发占用锁：新增 tools/agent-lock.sh，build.sh 与 release.sh 入口都占锁；.agent-lock 记 pid+时间+占用者，pid 还活着就退码 3 并说清是谁占的，pid 已死当残留锁接管，正常退出靠 trap 自清，ABP_LOCK_HELD 让 release 内部调 build 时不重复占锁。实测第二进程立刻退码 3、结束后无锁残留。门禁新增 [3.86] 四条：基准值表与源码一致、dist/ 存在且版本数 ≤2、两个构建脚本都挂锁、release 收尾挂两个生成器，全绿。本版不依赖真机验收（工程侧改动），仍无真机可用。技术债台账 TD-A05/A06/A11 已标已解决。未做：TD-A01 单文件拆分（24723 行，风险高，下一版先给拆分方案）、A02 release-query TODO、A03 work_tmp 归档（待你拍板）、A07 调试输出保留、A08 真机覆盖、A09/A10 电脑版冻结；亮色主题与多选分享仍未拍板；底栏窗口角标按你要求保留。升级请先卸载旧版清数据再全新安装。",
+  "sha256": "958b54427bd9184856a5a32423b06be34f89ddaec8b28208c1fb74af4cd4767d",
+  "notes": "4.22.12：TD-A01 单文件拆分开工——先拆门禁和地基，App 运行时行为零变化（体积仍 23.4MB）。① 门禁判据符号化：出包前自查.sh 里 411 行判据原来都写死 grep src/com/vmb/auto/MainActivity.java，代码一搬家就查不到东西，直接变假绿（比假红危险得多）。现在统一走 MA_SCOPE=src/com/vmb/auto 全目录检索，配套 abp_has／abp_hasf／abp_count／abp_awk 四个函数；awk 取方法体改成「先定位命中锚点的那一个文件再跑」，避免多文件拼接口径把判据的意思改掉。改造前后通过项 1361 → 1364（多出的 3 条是新增 [3.87]），失败 0 → 0，一条判据都没丢。② 破坏性自测：故意把 page.setPadding(0, 0, 0, 0) 改回内缩写法，门禁立刻三条独立判据同时报红（含新增的「src 全目录缺少」那条），改回后复绿——证明符号化后的判据真能抓到问题，不是变成了永远通过的摆设。③ 新增门禁 [3.87] 三条：判据里 0 处绑死单文件路径、检索范围必须等于整个包目录（现 51 个源文件）、门禁自检（喂一个绝不存在的符号必须判缺失，防判据本身失效）。④ 地基类 AbpBaseActivity：把 dp（1561 处调用）、cut、cutMid、uiFlag、setUiFlag、darkInput、wrap、showDark 共 8 个零业务字段依赖的方法搬进新基类，MainActivity 从 24948 行降到 24831 行，只多一行 extends，1500+ 处 dp() 调用一行没动。logMsg／logSink／dg 依赖日志队列字段，不放进基类，留到引擎那一刀。⑤ smoke.sh 的锚点抽查也支持目录检索（识码接入命中从 7 变 15，扫的范围变全了）。门禁 1364 条全绿、smoke PASS、脚本回环 25/25、APK 体积 24512542 B 与上版完全一致。未做：Step 2 脚本执行域（2783 行，下一版）；TD-A02／A03／A07／A08／A09／A10 照旧挂账；亮色主题与多选分享仍未拍板。升级请先卸载旧版清数据再全新安装。",
   "channel": "stable"
 }
