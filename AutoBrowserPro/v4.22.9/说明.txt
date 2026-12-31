@@ -1,0 +1,45 @@
+AutoBrowserPro 4.22.9（vc599）
+
+一、验证码输入条被顶栏压住 24px（修）
+现象：页面要输验证码时，底部那条输入条顶部被顶栏胶囊盖住一块。
+根因：rlp.topMargin 写死 dp(50)=150px，顶栏 52dp 高 + 上 margin 6dp 底缘 174px，条子占 150–252px，重叠 24px；顶栏 elevation 12 恒在上层，所以总是条子被盖。
+改法：新增 chromeBarTop()（top_bar 实测底缘 + 8dp = 198px），与顶栏留 24px 空隙。
+
+二、顶栏让位收口（脚本面板 dp(66) 一并改走 chromeBarTop()）
+| 场景 | 方法 | 值 | 用在哪 |
+| 贴顶内联条 | chromeBarTop() | 顶栏底 + 8dp | 脚本面板、验证码条 |
+| 右上浮层 | chromeMenuTop() | 顶栏底 + 6dp | 三点菜单、运行环境面板 |
+以前是 50/54/66/70 四个手写常量互不一致：4.22.5 顶栏压面板、4.22.8 菜单压顶栏、本版验证码条压 24px，同一源。
+
+三、发布清单台账去脱节
+docs/releases.md 停在 4.22.3，而 release.json 已到 4.22.8；生成器早就有，只是没人跑。
+已重建（最新 4.22.9，30 条），并在 release.sh 收尾挂上 bash tools/gen-releases.sh，以后正式发布自动刷新。
+
+四、写死尺寸普查（一次查全）
+- Java 58 处固定宽 LayoutParams(dp(N))：全是卡片内小控件，均小于容器内容区；唯一越界是 4.22.8 修的页面菜单行宽。
+- activity_main.xml 脚本解析：无固定宽 ≥ 父可用宽的节点。
+- 贴顶 topMargin：只有脚本面板 66dp（安全）与验证码条 50dp（本版修）。
+- 窗口定位：三点菜单/运行环境走 chromeMenuTop()；锚点弹窗本就按控件实测位置 + 夹屏内。
+
+五、门禁 [3.84] 新增三条
+1. 贴顶内联条必须走 chromeBarTop()，且不得出现 dp(40…58) 写死 margin；
+2. docs/releases.md 必须含上一版版本号；
+3. release.sh 必须挂 gen-releases.sh。
+[3.81] 原「面板顶 ≥60dp」判据改为兼容动态写法。
+
+六、验证（仍无真机）
+手机 USB 枚举不到（adb devices 空、设备管理器「未知 USB 设备(设备描述符请求失败)」）。
+替代证据：解包 classes.dex 查 chromeBarTop 3 处（定义 1 + 调用 2）；让位值 150→198px，与顶栏底缘 174px 不再相交。
+
+七、产物
+APK：https://aka.doubaocdn.com/s/fC7a9hYGtp
+体积 24512542 B（23.4 MB），sha256 17146a855c3b3a52b6a0ecf427afac88a0825dd40e367d2aa5b7ad71e4a541ba，vc599 / 4.22.9。
+自查全绿、smoke PASS、release check PASS、APK 可复现同 sha。
+
+八、未做
+1. 亮色 MODE_LIGHT、SEND_MULTIPLE 多选分享。
+2. 电脑版冻结 0.3。
+3. 底栏窗口角标 win_badge 按用户要求保留（TD-A13，门禁 [3.83]）。
+4. release.json / releases.md 只留最近 30 条，更早全历史未归档。
+
+安装提示：升级请先卸载旧版清数据，再全新安装本包。
