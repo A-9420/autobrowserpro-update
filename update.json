@@ -1,11 +1,11 @@
 {
-  "versionCode": 600,
-  "versionName": "4.22.10",
-  "url": "https://aka.doubaocdn.com/s/7JKuzgjQDJ",
-  "apkUrl": "https://aka.doubaocdn.com/s/7JKuzgjQDJ",
+  "versionCode": 601,
+  "versionName": "4.22.11",
+  "url": "https://aka.doubaocdn.com/s/VaKwj5FeYz",
+  "apkUrl": "https://aka.doubaocdn.com/s/VaKwj5FeYz",
   "size": 24512542,
   "sizeText": "23.4 MB",
-  "sha256": "65cbb56b411e49352c42745892962ed3d3071f18f3a1ff70f5a19b4aa6763869",
-  "notes": "4.22.10：清掉技术债台账唯一 P1——脚本分享出去再导回来会掉配置。① 导出丢字段：stepToOriginal 以前不写 level（档位）、disabled（是否禁用）、logic、cap_inline/cap_mode/cap_rule/cap_input_index/cap_anchor/cap_api/cap_key（验证码联动全套），分享给别人后档位回落「普通」、你手动禁用的步骤自己复活、打码接口和 Key 全空；现在按原版中文键补齐「档位」「是否禁用」「开启验证码联动」「验证码识别方式」「验证码识别条件」「验证码输入框序号」「验证码图片在文字之后」「打码接口地址」「接口 Key」，默认值（普通档位/未禁用/无验证码）不写，不给每行塞空字段。② 脚本级配置整段在丢：全局头只写脚本类型/执行延迟/时间单位/循环次数/全局变量，逻辑循环开关、执行前执行、全失败后执行三段全消失；现补「逻辑判断」「执行每个脚本前执行」「所有脚本均执行失败后执行」，逻辑关闭时不写该键。③ 导入侧同步补齐，否则导出写了导入不认等于没修：新增 ScriptStore.applyOriginalStepFields() 由 normalizeStep 统一调用，键名只在 ORIG_STEP_KEYS 定义一次；.zds 导入的 srcToStep 把中文键转交给它；parseLineZds 解析全局头时读回 logic/preSteps/failSteps。④ 证据升级：自检从步骤级扩到脚本级（提交类用例断言 9 个新键与确切值，新增 checkScriptHead 查全局头），并加了可复跑的 JVM 回环测试 tests/script-roundtrip.sh（不用模拟器，直接跑 原版中文键→内部字段→导出→再导入），实测 25 项全过。门禁 [3.85] 五条：导出键齐全、导入侧必调 applyOriginalStepFields、srcToStep 必转交、脚本级两端齐全、回环测试必须实跑通过。本版仍无真机（USB 依旧枚举不到），证据是 JVM 实跑 25/25 + 门禁 [3.85] 全绿 + 静态键名核对；docs/技术债.md 里 TD-A12 已标已解决。未做：TD-A01 单文件拆分、A02 release-query TODO、A03 work_tmp 归档（待确认）、A05 dist/ 目录、A06 跨端基准值、A08 真机覆盖、A11 .agent-lock、A09/A10 电脑版冻结；亮色主题与多选分享仍未拍板；底栏窗口角标按你要求保留。升级请先卸载旧版清数据再全新安装。",
+  "sha256": "20c8dc8b5d5b0d44e33c821e9fbac58becb374a788820c14689d15bde6d8db3c",
+  "notes": "4.22.11：清三项工程账，App 运行时行为零变化（体积仍 23.4MB）。① 跨端基准值表：顶栏多高、圆角多大、字号几 sp 以前散在 CHANGELOG 和各版说明里，电脑版对表要翻旧报告、抄一次错一次；现在新增 tools/gen-baseline.py 从源码直接抽取生成 docs/跨端基准值.md——设计令牌 24 项（圆角 30/22/16/11/8dp、间距 4/8/12/16/20/28dp、字号 9.5/11.5/13.5/14/16.5/21sp、动效 55/110/220/380ms、品牌色相 264/190）、布局基准 5 项（顶栏 52dp、底栏 58dp、chromeBarTop 顶栏底缘+8dp、chromeMenuTop +6dp、网页区 padding 0）、30 类步骤、StepDialog 24 张字段表共 110 项；改代码重跑 tools/gen-baseline.sh 即同步，门禁用 --check 比对，代码改了没重生成就报错。② 交付目录统一：新增 tools/prune-dist.sh，把 APK／完整源码包／本次更新／update.json／版本说明成套复制进 dist/，按版本号只留最近 2 版；release.sh 收尾自动调用，不再只堆在 build/ 里。③ 并发占用锁：新增 tools/agent-lock.sh，build.sh 与 release.sh 入口都占锁；.agent-lock 记 pid+时间+占用者，pid 还活着就退码 3 并说清是谁占的，pid 已死当残留锁接管，正常退出靠 trap 自清，ABP_LOCK_HELD 让 release 内部调 build 时不重复占锁。实测第二进程立刻退码 3、结束后无锁残留。门禁新增 [3.86] 四条：基准值表与源码一致、dist/ 存在且版本数 ≤2、两个构建脚本都挂锁、release 收尾挂两个生成器，全绿。本版不依赖真机验收（工程侧改动），仍无真机可用。技术债台账 TD-A05/A06/A11 已标已解决。未做：TD-A01 单文件拆分（24723 行，风险高，下一版先给拆分方案）、A02 release-query TODO、A03 work_tmp 归档（待你拍板）、A07 调试输出保留、A08 真机覆盖、A09/A10 电脑版冻结；亮色主题与多选分享仍未拍板；底栏窗口角标按你要求保留。升级请先卸载旧版清数据再全新安装。",
   "channel": "stable"
 }
