@@ -1,0 +1,70 @@
+# 4.22.12 · TD-A01 拆分 Step 0 + Step 1（门禁符号化 + 地基类）
+
+APK：https://aka.doubaocdn.com/s/EVtIP1KYJC
+大小 24512542 B（23.4 MB）· vc602 · sha256 958b54427bd9184856a5a32423b06be34f89ddaec8b28208c1fb74af4cd4767d
+
+本版只做「拆分的前置条件」和「地基」，App 运行时行为零变化。
+
+## 一、门禁判据符号化（Step 0）
+
+出包前自查.sh 里有 411 行判据写死了 grep src/com/vmb/auto/MainActivity.java，覆盖 [3.9]–[3.86] 约 80 条判据。代码一搬家，这些判据查不到东西——grep -q 写法会假红（还算安全），grep -c 拿到 0 再比阈值就是假绿（判据等于消失）。假绿比假红危险。
+
+现在统一走 MA_SCOPE=src/com/vmb/auto 全目录检索，配套 abp_has／abp_hasf／abp_count／abp_count_re／abp_awk／abp_label 六个函数。四类改法各有理由：
+
+- grep -qF "x" 单文件 → abp_hasf "x"（变量作目标时自动判文件/目录）
+- grep -c "x" → abp_count（grep -rc 在目录下输出「文件:计数」，不能直接比数字）
+- awk 单文件 → abp_awk（awk 吃多文件会把上一个文件尾部与下一个文件头部拼在一起，方法体截取会跨类串味）
+- sed -n 按行号取块 → grep -A/-B（行号拆分后毫无意义）
+
+改造前后：通过项 1361 → 1364（多出 3 条是新增 [3.87]），失败 0 → 0，判据一条没丢。
+
+## 二、破坏性自测（证明判据还会红）
+
+1. 把 page.setPadding(0, 0, 0, 0); 改回 dp(8), dp(66), dp(8), dp(74)；
+2. 门禁立刻三条独立判据同时报红，其中一条正是新增的「src/com/vmb/auto 缺少 page.setPadding(0, 0, 0, 0);」；
+3. 改回，源码 md5 复原为 2dc749b4363a14ae4f0970dbec97b2e5，门禁复绿。
+
+## 三、新增门禁 [3.87] 三条
+
+- 判据里 0 处绑死单文件路径；
+- 检索范围必须等于整个包目录（现 51 个源文件），防有人悄悄缩回单文件；
+- 门禁自检：喂一个绝不存在的符号必须判「缺失」，防判据本身失效。
+
+## 四、地基类 AbpBaseActivity（Step 1）
+
+新建 src/com/vmb/auto/AbpBaseActivity.java（155 行），搬出 8 个零业务字段依赖的方法：
+
+| 方法 | 调用次数 | 说明 |
+| --- | --- | --- |
+| dp(int) | 1561 | 尺寸换算，最大宗 |
+| cut / cutMid | — | 文本截断 |
+| uiFlag / setUiFlag | 11 / 4 | ab_ui 开关读写 |
+| darkInput | 34 | 深色输入框 |
+| wrap | 3 | 行容器 |
+| showDark | 25 | 深色弹窗壳（74 行） |
+
+MainActivity：24948 → 24831 行，只改一行 extends Activity → extends AbpBaseActivity，1500+ 处 dp() 调用一行没动。
+
+没搬的：logMsg / logSink / dg。实测依赖 LOG_IO／LOG_Q／LOG_PENDING 三个日志队列字段以及 hasAllFiles()，属于引擎侧，硬搬会把字段也拖进基类，基类就不「零依赖」了。留给 Step 2。
+
+## 五、连带修的两处
+
+1. tests/smoke.sh 的 chk 支持目录检索（识码接入命中 7 → 15）；
+2. [3.8] 弹层限高判据锚点从 private .*showDark( 放宽为任意修饰符，否则方法搬进基类变 protected 后会假红。
+
+## 六、证据
+
+| 项 | 结果 |
+| --- | --- |
+| 编译 | 通过（javac 无错误） |
+| 门禁 | 1364 条全绿，0 失败 |
+| tests/smoke.sh | PASS（失败 0 项） |
+| tests/script-roundtrip.sh | 25/25 通过 |
+| APK | 24512542 B（与 4.22.11 字节一致），vc602 |
+| 真机 | 仍不可用（USB 枚举不到），本版为工程侧改动，不依赖真机验收 |
+
+## 七、下一步
+
+Step 2：抽 engine/ScriptEngine，脚本执行域 74 个方法 / 2783 行（execStep 490 行、solveCaptcha 236 行等）。判据：门禁 + smoke + 回环 25/25 + 38 步骤锚点全绿，MainActivity 预计降到约 22000 行。
+
+升级请先卸载旧版清数据，再全新安装。
