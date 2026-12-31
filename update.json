@@ -1,11 +1,11 @@
 {
-  "versionCode": 597,
-  "versionName": "4.22.7",
-  "url": "https://aka.doubaocdn.com/s/MGTJqzA44Y",
-  "apkUrl": "https://aka.doubaocdn.com/s/MGTJqzA44Y",
+  "versionCode": 598,
+  "versionName": "4.22.8",
+  "url": "https://aka.doubaocdn.com/s/V75Zjb6AJV",
+  "apkUrl": "https://aka.doubaocdn.com/s/V75Zjb6AJV",
   "size": 24512542,
   "sizeText": "23.4 MB",
-  "sha256": "7399c1aa13d349414eb4f666dc0bdfecdb1ca3e4ac497383dda8c4434f6668d9",
-  "notes": "4.22.7：「禁止跳转」单独列成一项。网页态右上角三点菜单（PAGE · MENU）从 7 项扩到 8 项，末行就是「禁止跳转」，行右侧直接写当前状态「已开 / 已关」，点这一行即切换，当前页面立刻生效、不用重启。它没有新增第二份状态：读写的还是设置里「网页 → 拦截 APP 跳转」同一把锁（SharedPreferences ab_ui / key block_app），两处任改一处都同步；blockAppJump 是静态字段，shouldOverrideUrlLoading 直接读它。开着时的既定行为（4.21.8 起的链路，本版未改）：微信/支付宝/淘宝/抖音这类自定义 scheme 一律不交给系统，pickInnerUrl() 能抠出内层网页地址就在本浏览器直接打开，抠不出就留在原页并提示「已拦下跳转到其他 App，当前页面不受影响」；intent: 只走白名单；应用下载页由另一把开关 block_dl 拦在页内。关掉也不直接放行，先弹「打开外部应用？」让你确认。门禁 [3.81] 新增三条并列判据：菜单 items 里必须有「禁止跳转」、必须有 toggleBlockJump 方法、开关必须走 setUiFlag(block_app) 真落盘，缺一即 FAIL。本版没有真机验收：这台机器上手机没枚举出来（adb devices 空、adb mdns services 扫不到无线调试、设备管理器里挂着「未知 USB 设备(设备描述符请求失败)」，管理员重扫硬件也没恢复），卸载清数据/装包/截图三步都做不了。替代校验（解包查 classes.dex 的 UTF-8 字节）：「禁止跳转」4 处、toggleBlockJump 1 处、block_app 1 处、已开启禁止跳转 1 处 —— 菜单项与方法确实进了包，不是改了源码没编进去。真机图待设备恢复后补三张：三点菜单 8 项末行「禁止跳转 已开」／点一下变「已关」+提示／设置页同项同步变化。自查：出包前自查全绿、smoke PASS、release check PASS、APK 可复现同 sha。未做：底栏「窗口」蓝色数量角标 win_badge 仍保留（未拍板删）；亮色 MODE_LIGHT、SEND_MULTIPLE 多选分享未开放；电脑版冻结 0.3。升级请先卸载旧版清数据再全新安装。",
+  "sha256": "5b59f718de9aaccb501354520226eaba2f5b50df764330d6fc035b3652bfa074",
+  "notes": "4.22.8：修两处版式错，都是 4.22.4 起就有的。① 三点菜单每一行探出卡片右缘 18px：卡片宽 178dp、左右各 6dp 内边距，内容区只有 166dp，而行宽又硬写 178dp，LinearLayout 不裁子 View 只从 paddingLeft 开始摆，于是行右缘 1074px 比卡片右缘 1056px 多 18px，ghost 的描边和圆角全露在卡片外。改成 -1（match_parent）跟着内容区走，没写 dp(166) 是因为写死数字下次改卡片宽度还会复发。量化：行宽 534→498px、行右缘 1074→1038px、卡片右缘 1056 不变、溢出 +18→-18px（左右对称）。② 三点菜单顶压住顶栏底缘：wl.y 写死 dp(54)=162px、运行环境面板写死 dp(50)=150px，而顶栏 52dp 高 + 上 margin 6dp 底缘在 174px，一个压 12px 一个压 24px，且 50/54 两个数互不一致。抽出 chromeMenuTop()：取 top_bar 的 getY()+getHeight() + dp(6)，两处弹出层都用它，落地 192px，以后顶栏怎么调都自动跟随，不用回来改数字。门禁 [3.82] 新增两条：行宽必须 match_parent（写死即 FAIL）、chromeMenuTop() 引用数 ≥3 且全文不得残留 wl.y = dp(50)/dp(54)。新增 tools/RenderPageMenu.java：JVM 版式预演渲染器（AWT 无头可跑），按代码真实尺寸色值把菜单画成 PNG，用于无真机时核对版式；它是按参数复刻、非 App 自身绘制像素，也画不出网页内容，不作验收证据。本版仍无真机验收：手机 USB 枚举不到（adb devices 空、adb mdns services 无发现、设备管理器「未知 USB 设备(设备描述符请求失败)」），另一台 Windows 环境返回「目标客户端当前离线」。替代证据：解包 classes.dex 查 chromeMenuTop 1 处、禁止跳转 4 处、toggleBlockJump 1 处；另有前后逐像素对比图（行右缘 1074→1038、卡片右缘 1056、菜单顶 162→192）。自查全绿、smoke PASS、release check PASS、APK 可复现同 sha。未做：底栏窗口键蓝色角标 win_badge 仍保留（未拍板删）；亮色 MODE_LIGHT、SEND_MULTIPLE 未开放；电脑版冻结 0.3；docs/releases.md 版本表仍停在 4.21.40（真源为 docs/release.json）。升级请先卸载旧版清数据再全新安装。",
   "channel": "stable"
 }
