@@ -1,0 +1,42 @@
+# 4.22.10 · 脚本导出字段闭环（TD-A12）
+
+## 一句话
+
+分享出去的脚本，导回来应该和原来一模一样。这一版补的是「导回来少了什么」。
+
+## 丢的是什么
+
+| 以前的行为 | 后果 |
+| --- | --- |
+| `stepToOriginal` 不写 `level` | 档位回落「普通」，高级步骤当普通执行 |
+| 不写 `disabled` | 你手动禁用的步骤，导入后自己活了 |
+| 不写 `cap_inline`/`cap_mode`/`cap_rule`/`cap_input_index`/`cap_anchor`/`cap_api`/`cap_key` | 验证码联动、打码接口、Key 全空，提交类步骤直接卡在验证码 |
+| `toOriginalText` 头不写 `logic`/`preSteps`/`failSteps` | 逻辑循环、执行前执行、全失败后执行整段消失 |
+
+这四项正是 `docs/技术债.md` 里唯一的 P1。
+
+## 怎么修的
+
+**一条链路，不两头各写一套键名。**
+
+1. `ScriptStore.ORIG_STEP_KEYS` 集中定义这 13 个原版中文键（档位/级别/是否禁用/禁用/开启验证码联动/验证码识别方式/验证码识别条件/验证码输入框序号/验证码图片在文字之后/打码接口地址/打码接口/接口 Key/接口Key）。
+2. `ScriptStore.applyOriginalStepFields(s)` 负责「中文键 → 内部字段」，由 `normalizeStep` 统一调用——所有导入路径都会经过 `normalizeStep`，所以导入只改一处。
+3. `.zds` 文件导入走 `MainActivity.srcToStep`，它把 `ORIG_STEP_KEYS` 里的键原样转交给 `normalizeStep`，不重复实现映射。
+4. `stepToOriginal` 导出时按同一批键写回，默认值（普通档位 / 未禁用 / 无验证码）不写，避免每行都挂一串空字段。
+5. `parseLineZds` 解析全局头时读回「逻辑判断」「执行每个脚本前执行」「所有脚本均执行失败后执行」，写回 `logic`/`preSteps`/`failSteps`。
+
+## 怎么证明
+
+- **JVM 回环实跑**：`bash tests/script-roundtrip.sh` → `通过 25 · 失败 0`。断言覆盖：非默认档位（高级）、禁用、验证码 6 项 + 接口 Key、导出必须含 9 个键、再导入后值不变、默认值确实不写、全局头三键、逻辑关闭不写键。不需要模拟器。
+- **App 内自检**：`SelfTest` 提交类用例新增 9 个 `mustExports` 与 9 个 `expects`；新增 `checkScriptHead()` 查全局头。
+- **门禁**：`[3.85]` 五条（导出键齐全 / 导入侧必调 `applyOriginalStepFields` / `srcToStep` 必转交 / 脚本级两端 / 回环实跑通过）。
+
+## 边界
+
+- 仍无真机：USB 依旧枚举不到（`adb devices` 空、设备管理器「未知 USB 设备(设备描述符请求失败)」），本版未做装机验收。
+- 与原版的字段名对齐依据是原版导入侧能认的本地化键（`在...之后`、`点击文字`、`多个筛选` 这一套同时代的键名风格），未拿到原版 dex 的真实导出样本（原版 dex 加固）。若你手上有原版导出的 .zds，发一份过来可以逐键比对，届时只改 `ORIG_STEP_KEYS` 一处即可。
+- `验证码识别条件` / `验证码图片在文字之后` 是原版的字段语义，本版按「字符串原样搬运」处理，不校验内容格式。
+
+## 台账剩余（本版未动，如实列出）
+
+TD-A01 单文件拆分、TD-A02 `release-query.sh:83` TODO、TD-A03 `AutoBrowserPro_work_tmp/` 归档（待你确认）、TD-A05 `dist/` 目录、TD-A06 `docs/跨端基准值.md`、TD-A07 调试输出 163 处（保留）、TD-A08 真机覆盖盲区、TD-A11 `.agent-lock`、TD-A09/A10（电脑版冻结）。
