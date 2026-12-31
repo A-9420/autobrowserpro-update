@@ -1,0 +1,56 @@
+# 4.22.11 · 三项工程账（基准值表 / dist / 并发锁）
+
+本版不动 UI、不动运行逻辑，只清三笔「靠记忆维持」的账——都是那种忘一次就出错、错了还看不出来的事。
+
+## 一、TD-A06 跨端基准值表
+
+以前：顶栏多高、圆角多大、字号几 sp，散在 CHANGELOG 和各版说明里，电脑版要对表得翻旧报告；抄一次就错一次。
+
+现在：`tools/gen-baseline.py` 从源码抽，生成 `docs/跨端基准值.md`。
+
+| 节 | 内容 | 来源 |
+| --- | --- | --- |
+| 设计令牌 | 24 项（圆角/间距/字号/动效/品牌色相） | `ui/flux/FluxTokens.java` |
+| 布局基准 | 5 项（顶栏 52dp、底栏 58dp、让位 +8dp/+6dp、网页区 padding 0） | `activity_main.xml`、`MainActivity` |
+| 步骤类型 | 30 类（内部键 ↔ 中文名） | `ScriptStore.TYPES` / `TYPE_LABELS` |
+| 步骤字段 | 24 张表、110 项（内部键/标签/控件/默认/条件） | `StepDialog.F_*` |
+
+数值不手抄：改代码跑 `bash tools/gen-baseline.sh`；门禁 `[3.86]` 用 `--check` 比对，代码改了没重生成即失败。
+
+## 二、TD-A05 交付目录
+
+以前：APK 只在 `build/`，和几百个历史包堆在一起，交付路径不统一。
+
+现在：`tools/prune-dist.sh` 把本版 5 件产物成套复制进 `dist/`，按版本号排序只留最近 2 版；`release.sh` 收尾自动调用。
+
+```
+dist/AutoBrowserPro-4.22.11.apk
+dist/AutoBrowserPro-4.22.11-完整源码.zip
+dist/本次更新-4.22.11.txt
+dist/update-4.22.11.json
+dist/4.22.11-版本说明.md
+```
+
+## 三、TD-A11 并发占用
+
+以前：两个 agent / 两个终端同时改同一工程，构建产物会互相覆盖，还查不出是谁盖的。
+
+现在：`tools/agent-lock.sh` 提供 `abp_lock_acquire` / `abp_lock_release`，`build.sh` 与 `release.sh` 入口都占锁。
+
+- 锁文件 `.agent-lock` 记 `pid 时间 占用者`；
+- pid 还活着 → 退出码 3，并说清楚是谁占的、什么时候占的；
+- pid 已死 → 视为残留锁，接管并提示；
+- 正常退出靠 `trap` 自动清锁；
+- `ABP_LOCK_HELD` 让 `release.sh` 内部调 `build.sh` 时不重复占锁，避免自己挡自己。
+
+实测：第二个进程进入立刻 `退码 3`，前台进程结束后锁无残留。
+
+## 证据
+
+- 门禁 `[3.86]` 四条全绿：基准值表存在且与源码一致、`dist/` 存在且 ≤2 版、两个脚本都挂锁、`release.sh` 收尾挂两个生成器。
+- 锁互斥与残留清理、dist 保留 2 版两条逻辑都做了真实运行验证，不是只看代码。
+- 本版 App 运行时行为零变化（APK 体积仍 24512542 B），不依赖真机；仍无真机可用（USB 枚举不到）。
+
+## 台账剩余（如实列出）
+
+TD-A01 单文件拆分（24723 行，风险高，下一步先给拆分方案再动手）、TD-A02 `release-query.sh:83` TODO、TD-A03 `AutoBrowserPro_work_tmp/` 归档（待你拍板）、TD-A07 调试输出 163 处（保留）、TD-A08 真机覆盖盲区、TD-A09/A10 跨端口径（电脑版冻结）。亮色主题、多选分享仍未拍板。
