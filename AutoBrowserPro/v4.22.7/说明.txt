@@ -1,0 +1,39 @@
+AutoBrowserPro 4.22.7（vc597）
+
+一、这一版做了什么
+网页态右上角三点菜单（PAGE · MENU）从 7 项扩到 8 项：页面属性 / 运行环境 / 截屏 / 日志记录 / 查找 / 自动刷新 / 分享 / 禁止跳转。
+末行「禁止跳转」右侧直接显示当前状态「已开 / 已关」，点这一行就是切换，当前页面立刻生效，不用重启、不用重开窗口。
+
+二、和设置页是同一把锁
+没有新增第二份状态。菜单项读写的还是 SharedPreferences(ab_ui) 的 block_app，与设置 → 网页 → 「拦截 APP 跳转」完全同一个 key。
+blockAppJump 是静态字段，shouldOverrideUrlLoading 直接读它，所以两处任改一处下一次点击就按新值走。
+
+三、开关两端的实际行为（4.21.8 起既有链路，本版未改）
+开：微信/支付宝/淘宝/抖音等自定义 scheme 不交给系统；pickInnerUrl() 能把内层 http 地址抠出来的，就在本浏览器直接打开内层网页；抠不出的留在当前页并提示「已拦下跳转到其他 App，当前页面不受影响」。intent: 只走白名单。应用下载页由另一把开关 block_dl 拦在页内。
+关：仍不直接放行，先弹「打开外部应用？」说明请求用什么 scheme 开哪个 App，点「允许打开」才 startView()。
+
+四、门禁
+出包前自查 [3.81] 新增三条并列判据：① 页面菜单 items 里必须含「禁止跳转」；② 必须存在 toggleBlockJump 方法；③ 开关必须走 setUiFlag(block_app) 真落盘。缺任一条即 FAIL。
+
+五、验证情况（本版无真机截图，原因如下）
+手机上不来：adb devices 为空，adb mdns services 扫不到无线调试，设备管理器里挂着一个「未知 USB 设备(设备描述符请求失败)」（USB\VID_0000&PID_0002），管理员重扫硬件后仍未枚举。所以 pm uninstall 清数据、装包、点菜单截图三步都做不了，不给假截图。
+替代校验（解包 build/AutoBrowserPro-4.22.7.apk 取 classes.dex，按 UTF-8 字节检索）：
+  「禁止跳转」       命中 4 处
+  toggleBlockJump  命中 1 处
+  block_app        命中 1 处
+  已开启禁止跳转     命中 1 处
+说明菜单文案、开关方法、落盘 key、提示文案都真的编进了包。
+待补：设备恢复后补三张真机图（菜单 8 项末行状态 / 点一下变「已关」+提示 / 设置页同项同步）。
+
+六、产物与校验
+APK：https://aka.doubaocdn.com/s/MGTJqzA44Y
+体积 24512542 B（23.4 MB），sha256 7399c1aa13d349414eb4f666dc0bdfecdb1ca3e4ac497383dda8c4434f6668d9，vc597 / 4.22.7。
+自查全绿、smoke PASS、release check PASS、APK 可复现同 sha。
+
+七、未做
+1. 底栏「窗口」蓝色数量角标 win_badge 仍保留（只说过丑，未拍板删）
+2. 亮色 MODE_LIGHT 未开放
+3. SEND_MULTIPLE（多选分享 .zds）未支持
+4. 电脑版冻结在 0.3
+
+安装提示：升级请先卸载旧版清数据，再全新安装本包。
